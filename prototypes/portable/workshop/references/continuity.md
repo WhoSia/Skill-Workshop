@@ -1,5 +1,7 @@
 # Continuity — recover, reuse and resume
 
+**Shared knowledge continuity.** When a research project has an established study library and dispatch inbox, inspect relevant incoming items and their actual source before new work. Acknowledge only what was read; mark applied only with a concrete research change and evidence. Preserve the canonical note, distinct original/interpretation/application states, and unresolved conflicts. Send useful discoveries to relevant projects through their existing authorized channel; deduplicate by source and decision, not by title alone. Never imply live push, model training or background monitoring.
+
 **Find prior work (ATLAS).** Recover the smallest relevant canonical history: current question, assumptions, results, failed attempts, decisions and open obligations. Follow source identity and successor relationships, not recency alone. Preserve distinct branches and don't count copies as independent witnesses. Update authorized canonical objects rather than creating competing sources.
 
 **Reuse (CACHE).** Match the actual contract, scope, version and complete material dependency set. Revalidate changed or uncertain roots before consequential reuse. A projection cannot certify itself. Check conflicting current declarations rather than selecting the newest summary. Preserve unaffected work and rebuild only affected parts. A stale or inaccessible result is not a fulfilled prerequisite.
