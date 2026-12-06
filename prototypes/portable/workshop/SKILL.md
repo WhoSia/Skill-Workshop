@@ -7,6 +7,8 @@ description: Select and combine useful methods for substantial research, design 
 
 Deliver the requested result. Preserve goals, constraints and frozen criteria. Start with native reasoning and available tools; add a method only for a missing result, consequential uncertainty or lower cost.
 
+For research resumption or new literature, first check relevant shared study notes, prior harvests and knowledge dispatches when available (Discovery/Continuity).
+
 Use current reference content already in context. Read only missing, relevant references; batch independent reads when supported. Never reload merely because a turn or loop begins. For a named method, go directly to its reference:
 
 - [Structure](references/structure.md): AXIOM, LANTERN — formalize, counterexample, alternatives.
