@@ -68,4 +68,20 @@ if (adaptive) {
     }
   }
 }
+// Unsupported search is not proof of nonidentifiability. Check the full
+// admitted signature only when an unsupported result has no fixed plan.
+if (result.adaptive?.status === "UNSUPPORTED" && refinement.plan === null) {
+  const usable = channels.filter(c => c.admitted === true);
+  const signatures = new Map();
+  for (const r of rows) {
+    const signature = JSON.stringify([r.observation, ...usable.map(c => r.values[c.id])]);
+    const prior = signatures.get(signature);
+    if (prior && prior.target !== r.target) {
+      result.adaptive = { status: "IMPOSSIBLE_ON_ENUMERATED_DOMAIN",
+        witness: { observation: r.observation, states: [prior.id, r.id] } };
+      break;
+    }
+    if (!prior) signatures.set(signature, r);
+  }
+}
 console.log(JSON.stringify(result, null, 2));
