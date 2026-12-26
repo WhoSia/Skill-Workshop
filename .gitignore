@@ -1,0 +1,7 @@
+# Build and dependency outputs (temporary, never committed)
+target/
+node_modules/
+*.db
+*.tref.db
+__pycache__/
+.pytest_cache/

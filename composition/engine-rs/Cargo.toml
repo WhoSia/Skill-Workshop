@@ -1,0 +1,12 @@
+[package]
+name = "sw-core"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic pruning-first composer core for Skill-Workshop Adaptive Research Composition (prototype)"
+publish = false
+
+[lib]
+name = "sw_core"
+path = "src/lib.rs"
+
+[dependencies]
