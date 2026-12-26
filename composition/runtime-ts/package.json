@@ -1,0 +1,18 @@
+{
+  "name": "skill-workshop-composition-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript runtime for the Skill-Workshop Adaptive Research Composition prototype (registry validation, sw-core bridge, optional harness hooks, CLI)",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2",
+    "@types/node": "22.10.0"
+  }
+}

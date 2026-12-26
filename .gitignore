@@ -1,6 +1,6 @@
 # Build and dependency outputs (temporary, never committed)
 target/
-node_modules/
+node_modules
 *.db
 *.tref.db
 __pycache__/
