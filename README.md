@@ -41,6 +41,8 @@ Previous releases are retained as historical reference artifacts. The next imple
 
 **Status: design proposal (2026-11-27), not an implemented release.** The former 21-skill topology is historical, not a requirement for the next generation. Preserve useful behavior and consumer contracts rather than the number, names, or internal boundaries of modules. Existing experiment planners under `experiments/` remain isolated prototypes, not the core runtime.
 
+Prototype runtime (2026-12-26): [`composition/`](composition/README.md) implements a bounded, deterministic prototype of this composer — a capability registry mapping the 21 legacy skills to 12 contracts, a std-only Rust core (`sw-core`), a strict TypeScript runtime and CLI, optional external harness hooks, and synthetic scenario and adversarial fixtures. It is a prototype, not a release or a Research OS migration, and no model-level evaluation is claimed.
+
 ### The problem
 
 A research system must choose not only the next experiment, but also the methods by which it frames a question, acquires evidence, attacks assumptions, revises its own approach, and allocates resources. A static checklist fails when the bottleneck changes; a free-form agent can forget useful methods, repeat work, or overstate evidence. We seek a small, dynamically composed research workflow that makes observable progress under bounded resources.
@@ -188,6 +190,8 @@ These are method donors and competing approaches, not evidence that Skill-Worksh
 Prefer native reasoning or a compact fixed template when it is sufficient; local adaptive repair is a research candidate, not a mandatory runtime. The proposed controller must earn its coordination overhead through observed task-level benefit. No runtime migration has been approved or performed.
 
 ## Executable research experiments
+
+- [Adaptive Research Composition runtime](composition/README.md): capability registry (21 legacy skills → 12 contracts), pruning-first composer core in Rust (`sw-core`), TypeScript runtime and CLI, synthetic scenario and adversarial fixtures. Prototype; no release or Research OS migration. Run `cargo test` in `composition/engine-rs` and `npm test` in `composition/runtime-ts`.
 
 - [Bounded control experiment](experiments/bounded-control/README.md): minimal synchronous research control loop, scored candidate selection, independent admission gates and mandatory-obligation tracking. Run `node experiments/bounded-control/controller.test.mjs`. Synthetic functional checks only; no production runtime or Research OS migration.
 
