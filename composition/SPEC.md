@@ -71,6 +71,7 @@ Every judgment axis (`S`, `U`, `F`, `I`) is a 0–1 ordinal judgment, never a pr
 - All numeric outputs are rounded to 4 decimals; JSON object field order is fixed; identical input yields identical bytes.
 - The plan records engine version, registry id, round, weights used, thresholds, the full loop triage, per-tag candidate evaluations (verdicts, regrets, dominance, questions), rejected reasons, pruned capabilities, effective budget, M37 state and recommended hooks.
 - Input errors return `{"ok":false,"error":{"code","message"}}` and exit code 2 (`invalid_request`, `invalid_registry`, `registry_cycle`, `invalid_json`).
+- Complexity is bounded by the registry, not by unbounded input: pools hold at most n capabilities (n = 12 here), so pairwise dominance is O(n²) per tag pool, selection is O(n·tags·n) and duplicate checking is quadratic only inside one duplicate group; selected sets never exceed 3.
 
 ## Boundaries
 
