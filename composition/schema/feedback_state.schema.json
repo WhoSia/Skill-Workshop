@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WhoSia/Skill-Workshop/composition/schema/feedback_state.schema.json",
+  "title": "Loop Feedback state",
+  "type": "object",
+  "required": ["round", "weights", "max_composition_size", "budget_scale", "regret_low", "regret_med"],
+  "additionalProperties": false,
+  "properties": {
+    "round": {"type": "integer", "minimum": 0},
+    "weights": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "max_composition_size": {"type": "integer", "minimum": 1, "maximum": 3},
+    "budget_scale": {"type": "number", "minimum": 0.5, "maximum": 1},
+    "regret_low": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "regret_med": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "history": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["round", "applied"],
+        "properties": {
+          "round": {"type": "integer", "minimum": 1},
+          "applied": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

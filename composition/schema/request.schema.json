@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WhoSia/Skill-Workshop/composition/schema/request.schema.json",
+  "title": "Adaptive Research Composition request",
+  "type": "object",
+  "required": ["request_id", "goal", "bottleneck", "permissions", "budget"],
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {"type": "string", "minLength": 1},
+    "goal": {"type": "string", "minLength": 1},
+    "bottleneck": {
+      "type": "object",
+      "required": ["id", "tags"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "title": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+      }
+    },
+    "open_loops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "p0": {"enum": ["PASS", "CHECK", "BLOCK"]},
+          "axes": {"$ref": "#/$defs/axes"},
+          "uncertainty": {"$ref": "#/$defs/uncertainty"},
+          "blocked_on": {"type": ["string", "null"]},
+          "age_days": {"type": "number", "minimum": 0},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "dedupe_key": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "capability_judgments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "p0": {"enum": ["PASS", "CHECK", "BLOCK"]},
+          "axes": {"$ref": "#/$defs/axes"},
+          "uncertainty": {"$ref": "#/$defs/uncertainty"}
+        }
+      }
+    },
+    "available_tools": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "permissions": {
+      "type": "object",
+      "required": ["allowed_side_effects", "allowed_authority"],
+      "additionalProperties": false,
+      "properties": {
+        "allowed_side_effects": {
+          "type": "array",
+          "items": {"enum": ["none", "local_readonly", "local_write", "external_write"]},
+          "uniqueItems": true
+        },
+        "allowed_authority": {"enum": ["NONE", "INHERIT_ONLY", "CLAIM_SCOPED", "ROOT_AUTHORITY"]}
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": ["tokens", "minutes"],
+      "additionalProperties": false,
+      "properties": {"tokens": {"type": "number", "minimum": 0}, "minutes": {"type": "number", "minimum": 0}}
+    },
+    "roles": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "designer": {"type": ["string", "null"]},
+        "skeptical": {"type": ["string", "null"]},
+        "auditor": {"type": ["string", "null"]}
+      }
+    },
+    "feedback_state": {"oneOf": [{"type": "null"}, {"$ref": "feedback_state.schema.json"}]},
+    "feedback_deltas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["outcome"],
+        "additionalProperties": false,
+        "properties": {
+          "capability_id": {"type": "string"},
+          "outcome": {"enum": ["success", "failure", "rework", "over_composition", "budget_overrun", "audit_miss"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "hook_paths": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "$defs": {
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "S": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "U": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "F": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "I": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    },
+    "uncertainty": {
+      "type": ["object", "null"],
+      "required": ["axis", "lo", "hi"],
+      "additionalProperties": false,
+      "properties": {
+        "axis": {"enum": ["S", "U", "F", "I"]},
+        "lo": {"type": "number", "minimum": 0, "maximum": 1},
+        "hi": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

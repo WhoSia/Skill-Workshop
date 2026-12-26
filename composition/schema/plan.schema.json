@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WhoSia/Skill-Workshop/composition/schema/plan.schema.json",
+  "title": "Adaptive Research Composition plan",
+  "type": "object",
+  "required": ["schema_version", "request_id", "goal", "pruning_first", "pruning", "composition", "feedback", "receipt"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "request_id": {"type": "string"},
+    "goal": {"type": "string"},
+    "pruning_first": {"const": true},
+    "pruning": {
+      "type": "object",
+      "required": ["order", "loops", "summary"],
+      "properties": {
+        "order": {"const": "pruning_first"},
+        "loops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "disposition", "verdict", "reason", "max_regret", "regret_eff", "regret_class", "dominated_by", "voi_question", "axes"],
+            "properties": {
+              "id": {"type": "string"},
+              "title": {"type": "string"},
+              "disposition": {"enum": ["KEEP", "DROP", "HOLD", "ARCHIVE"]},
+              "verdict": {"enum": ["EXECUTE", "REVIEW", "HOLD", "DROP", null]},
+              "reason": {"type": "string"},
+              "max_regret": {"type": ["number", "null"]},
+              "regret_eff": {"type": ["number", "null"]},
+              "regret_class": {"enum": ["LOW", "MED", "HIGH", null]},
+              "dominated_by": {"type": ["string", "null"]},
+              "voi_question": {"type": ["string", "null"]},
+              "axes": {"type": ["object", "null"]}
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "required": ["keep", "drop", "hold", "archive"],
+          "properties": {
+            "keep": {"type": "integer"},
+            "drop": {"type": "integer"},
+            "hold": {"type": "integer"},
+            "archive": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "required": ["status", "reason", "selected", "uncovered_tags", "rejected", "pruned", "pending_review", "voi_questions", "cost", "budget", "max_composition_size", "m37", "tag_evaluations", "hooks_recommended"],
+      "properties": {
+        "status": {"enum": ["COMPOSED", "HOLD"]},
+        "reason": {"type": ["string", "null"]},
+        "selected": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "role", "covers", "regret", "regret_eff", "regret_class", "cost", "verification_gate"],
+            "properties": {
+              "id": {"type": "string"},
+              "title": {"type": "string"},
+              "role": {"enum": ["primary", "prerequisite"]},
+              "covers": {"type": "array", "items": {"type": "string"}},
+              "regret": {"type": ["number", "null"]},
+              "regret_eff": {"type": ["number", "null"]},
+              "regret_class": {"enum": ["LOW", "MED", "HIGH", null]},
+              "cost": {"type": "object"},
+              "verification_gate": {"type": "string"}
+            }
+          }
+        },
+        "uncovered_tags": {"type": "array", "items": {"type": "string"}},
+        "rejected": {
+          "type": "array",
+          "items": {"type": "object", "required": ["capability", "reason"], "properties": {"capability": {"type": "string"}, "reason": {"type": "string"}}}
+        },
+        "pruned": {
+          "type": "array",
+          "items": {"type": "object", "required": ["capability", "reason"], "properties": {"capability": {"type": "string"}, "reason": {"type": "string"}}}
+        },
+        "pending_review": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["capability", "tags", "verdict", "reason", "question"],
+            "properties": {
+              "capability": {"type": "string"},
+              "tags": {"type": "string"},
+              "verdict": {"const": "REVIEW"},
+              "reason": {"type": "string"},
+              "question": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "voi_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "id", "question"],
+            "properties": {"source": {"enum": ["loop", "capability"]}, "id": {"type": "string"}, "question": {"type": "string"}}
+          }
+        },
+        "cost": {"type": "object", "required": ["tokens", "minutes"]},
+        "budget": {"type": "object", "required": ["tokens", "minutes", "scale"]},
+        "max_composition_size": {"type": "integer", "minimum": 1, "maximum": 3},
+        "m37": {
+          "type": "object",
+          "required": ["required", "complete", "present", "missing", "violations"],
+          "properties": {
+            "required": {"const": true},
+            "complete": {"type": "boolean"},
+            "present": {"type": "array", "items": {"type": "string"}},
+            "missing": {"type": "array", "items": {"type": "string"}},
+            "violations": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "tag_evaluations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tag", "chosen", "candidates"],
+            "properties": {
+              "tag": {"type": "string"},
+              "chosen": {"type": ["string", "null"]},
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["capability", "verdict", "reason", "regret", "regret_eff", "regret_class", "dominated_by", "voi_question", "axes"],
+                  "properties": {
+                    "capability": {"type": "string"},
+                    "verdict": {"enum": ["EXECUTE", "REVIEW", "HOLD", "DROP"]},
+                    "reason": {"type": "string"},
+                    "regret": {"type": ["number", "null"]},
+                    "regret_eff": {"type": ["number", "null"]},
+                    "regret_class": {"enum": ["LOW", "MED", "HIGH", null]},
+                    "dominated_by": {"type": ["string", "null"]},
+                    "voi_question": {"type": ["string", "null"]},
+                    "axes": {"type": "object"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hooks_recommended": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["adapter", "capability", "kind", "purpose", "command"],
+            "properties": {
+              "adapter": {"type": "string"},
+              "capability": {"type": "string"},
+              "kind": {"type": "string"},
+              "purpose": {"type": "string"},
+              "command": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "feedback": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["applied", "diff", "state"],
+          "properties": {
+            "applied": {"type": "array", "items": {"type": "string"}},
+            "diff": {"type": "array", "items": {"type": "string"}},
+            "state": {"$ref": "feedback_state.schema.json"}
+          }
+        }
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "required": ["deterministic", "engine", "registry_id", "round", "weights_used", "config"],
+      "properties": {
+        "deterministic": {"const": true},
+        "engine": {"type": "object", "required": ["name", "version"]},
+        "registry_id": {"type": "string"},
+        "round": {"type": "integer", "minimum": 0},
+        "weights_used": {"type": "object", "additionalProperties": {"type": "number"}},
+        "config": {
+          "type": "object",
+          "required": ["regret_low", "regret_med", "max_composition_size", "budget_scale", "roles_complete"],
+          "properties": {
+            "regret_low": {"type": "number"},
+            "regret_med": {"type": "number"},
+            "max_composition_size": {"type": "integer"},
+            "budget_scale": {"type": "number"},
+            "roles_complete": {"type": "boolean"}
+          }
+        }
+      }
+    }
+  }
+}
