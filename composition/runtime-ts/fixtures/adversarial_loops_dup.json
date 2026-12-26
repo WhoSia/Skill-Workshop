@@ -1,0 +1,109 @@
+{
+  "request_id": "adversarial-loops-duplicates",
+  "goal": "Two incomparable duplicate loops: lower regret wins deterministically.",
+  "bottleneck": {
+    "id": "formula_verification",
+    "title": "formula verification",
+    "tags": [
+      "formula"
+    ]
+  },
+  "available_tools": [
+    "python3",
+    "node"
+  ],
+  "permissions": {
+    "allowed_side_effects": [
+      "none",
+      "local_readonly",
+      "local_write"
+    ],
+    "allowed_authority": "CLAIM_SCOPED"
+  },
+  "budget": {
+    "tokens": 8000,
+    "minutes": 30
+  },
+  "roles": {
+    "designer": "Make the smallest complete plan, state how it works and the expected decision change.",
+    "skeptical": "Attack selection bias and overclaiming; supply at least one admissible counterexample.",
+    "auditor": "Match commit SHA, CI result, test counts and the reproduction command; leave unverified items null."
+  },
+  "open_loops": [
+    {
+      "id": "D-A",
+      "title": "loop alpha",
+      "dedupe_key": "same-loop",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.95,
+        "U": 0.9,
+        "F": 0.55,
+        "I": 0.9
+      }
+    },
+    {
+      "id": "D-B",
+      "title": "loop beta",
+      "dedupe_key": "same-loop",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.7,
+        "U": 0.8,
+        "F": 0.95,
+        "I": 0.8
+      }
+    },
+    {
+      "id": "D-C",
+      "title": "loop gamma",
+      "dedupe_key": "same-loop",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.5,
+        "U": 0.5,
+        "F": 0.5,
+        "I": 0.5
+      }
+    },
+    {
+      "id": "D-U1",
+      "title": "unmeasured alpha",
+      "dedupe_key": "unmeasured",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.9,
+        "U": 0.8,
+        "F": null,
+        "I": 0.7
+      }
+    },
+    {
+      "id": "D-U2",
+      "title": "unmeasured alpha copy",
+      "dedupe_key": "unmeasured",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.9,
+        "U": 0.8,
+        "F": null,
+        "I": 0.7
+      }
+    }
+  ]
+}

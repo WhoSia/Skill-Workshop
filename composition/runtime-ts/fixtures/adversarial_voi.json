@@ -1,0 +1,50 @@
+{
+  "request_id": "adversarial-voi",
+  "goal": "Counterexample only; the adversarial probe's S axis is uncertain across the verdict boundary.",
+  "bottleneck": {
+    "id": "counterexample_only",
+    "title": "counterexample only",
+    "tags": [
+      "counterexample"
+    ]
+  },
+  "available_tools": [],
+  "permissions": {
+    "allowed_side_effects": [
+      "none"
+    ],
+    "allowed_authority": "CLAIM_SCOPED"
+  },
+  "budget": {
+    "tokens": 8000,
+    "minutes": 30
+  },
+  "roles": {
+    "designer": "Make the smallest complete plan, state how it works and the expected decision change.",
+    "skeptical": "Attack selection bias and overclaiming; supply at least one admissible counterexample.",
+    "auditor": "Match commit SHA, CI result, test counts and the reproduction command; leave unverified items null."
+  },
+  "capability_judgments": {
+    "adversarial_probe": {
+      "axes": {
+        "S": 0.85,
+        "U": 0.8,
+        "F": 0.95,
+        "I": 0.85
+      },
+      "uncertainty": {
+        "axis": "S",
+        "lo": 0.65,
+        "hi": 0.95
+      }
+    },
+    "representation_reframe": {
+      "axes": {
+        "S": 0.9,
+        "U": 0.8,
+        "F": 0.95,
+        "I": 0.8
+      }
+    }
+  }
+}

@@ -1,0 +1,901 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "skill-workshop-capability-registry",
+  "date": "2026-12-26",
+  "basis": "Skill-Workshop 2.4.4 (21 legacy skills, manifest skill_count=21) + Adaptive Research Composition design proposal (2026-11-27)",
+  "legacy_skill_count": 21,
+  "capability_count": 12,
+  "authority_rank": {
+    "NONE": 0,
+    "INHERIT_ONLY": 1,
+    "CLAIM_SCOPED": 2,
+    "ROOT_AUTHORITY": 3
+  },
+  "side_effect_order": [
+    "none",
+    "local_readonly",
+    "local_write",
+    "external_write"
+  ],
+  "defaults": {
+    "p0_if_missing": "CHECK",
+    "stale_after_days": 14,
+    "max_composition_size": 3,
+    "regret_low": 0.2,
+    "regret_med": 0.4
+  },
+  "capabilities": [
+    {
+      "id": "admission_adjudication",
+      "title": "Permission admission and claim-scoped adjudication",
+      "legacy": [
+        "SENTINEL",
+        "COURT",
+        "PRISM"
+      ],
+      "disposition": "merged",
+      "lineage_note": "SENTINEL's action permission gate, PRISM's perspective/domain separation and COURT's claim-scoped verdict merged: separate action permission from scientific evidence; requires evidence context; retains ROOT_AUTHORITY.",
+      "tags": [
+        "permission",
+        "admission",
+        "claim",
+        "verdict",
+        "adjudication",
+        "perspective",
+        "authority"
+      ],
+      "authority_ceiling": "ROOT_AUTHORITY",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 1200,
+        "minutes": 5
+      },
+      "requires_tools": [],
+      "requires_capabilities": [
+        "context_custody"
+      ],
+      "redundancy_key": "claim_admission",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.9,
+        "U": 0.8,
+        "F": 0.85,
+        "I": 0.7
+      },
+      "contract": {
+        "inputs": [
+          "question_or_claim",
+          "sealed_charter",
+          "evidence_roots",
+          "claim_scope",
+          "authority_ceiling",
+          "known_holds"
+        ],
+        "outputs": [
+          "claim_scoped_verdict",
+          "admitted_authority",
+          "rejected_overclaims",
+          "holds",
+          "next_gate"
+        ],
+        "preconditions": [
+          "charter_predates_outcome",
+          "evidence_roots_referenced"
+        ],
+        "verification_gate": "charter_and_evidence_root_binding",
+        "falsifier": "charter_after_outcome_or_implementation_pass_promoted_to_science"
+      }
+    },
+    {
+      "id": "adversarial_probe",
+      "title": "Bounded hostile countermodels, rivals and falsifiers",
+      "legacy": [
+        "LANTERN"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "LANTERN contract kept: countermodels and falsifiers without adjudication authority; no Countermodel-as-evidence.",
+      "tags": [
+        "counterexample",
+        "falsifier",
+        "rival",
+        "hypothesis",
+        "attack",
+        "discriminator"
+      ],
+      "authority_ceiling": "NONE",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "low",
+        "tokens": 400,
+        "minutes": 2
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "counterexample_generation",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.85,
+        "U": 0.8,
+        "F": 0.95,
+        "I": 0.85
+      },
+      "contract": {
+        "inputs": [
+          "candidate_claim_or_model",
+          "assumptions",
+          "claim_scope",
+          "protected_invariants",
+          "known_evidence"
+        ],
+        "outputs": [
+          "countermodels",
+          "destructive_cases",
+          "falsifiers",
+          "vulnerability_map",
+          "unresolved_attack_set"
+        ],
+        "preconditions": [
+          "claim_scope_declared"
+        ],
+        "verification_gate": "admissible_witness_check",
+        "falsifier": "synthetic_countermodel_reported_as_observed_witness_or_issued_as_verdict"
+      }
+    },
+    {
+      "id": "artifact_build",
+      "title": "Reproducible artifact construction and bounded recovery",
+      "legacy": [
+        "FORGE"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "FORGE contract kept: declared build spec, tests, manifest and integrity; build success is not scientific validity.",
+      "tags": [
+        "code",
+        "refactor",
+        "build",
+        "artifact",
+        "test",
+        "implementation",
+        "module"
+      ],
+      "authority_ceiling": "CLAIM_SCOPED",
+      "side_effects": [
+        "local_write"
+      ],
+      "cost": {
+        "cls": "high",
+        "tokens": 2500,
+        "minutes": 10
+      },
+      "requires_tools": [
+        "node"
+      ],
+      "requires_capabilities": [],
+      "redundancy_key": "artifact_construction",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.8,
+        "U": 0.85,
+        "F": 0.8,
+        "I": 0.65
+      },
+      "contract": {
+        "inputs": [
+          "declared_build_spec",
+          "source_inputs",
+          "required_files",
+          "acceptance_tests",
+          "integrity_rules"
+        ],
+        "outputs": [
+          "built_artifact",
+          "test_results",
+          "manifest",
+          "checksums",
+          "build_receipt"
+        ],
+        "preconditions": [
+          "build_spec_declared",
+          "workspace_writable"
+        ],
+        "verification_gate": "artifact_tests_and_integrity_manifest",
+        "falsifier": "build_pass_reported_as_science_or_hash_mismatch_unreported"
+      }
+    },
+    {
+      "id": "context_custody",
+      "title": "Context custody: original seed, canonical state and fresh minimum context",
+      "legacy": [
+        "CACHE",
+        "ATLAS",
+        "NAPKIN"
+      ],
+      "disposition": "merged",
+      "lineage_note": "CACHE (minimum fresh context) and ATLAS (canonical longitudinal state) merged; NAPKIN's raw-seed preservation is absorbed as a source-bound seed field (capability-substitution default: archive plus source reference, no standalone rewrite).",
+      "tags": [
+        "context",
+        "seed",
+        "provenance",
+        "genealogy",
+        "freshness",
+        "state",
+        "record",
+        "intake"
+      ],
+      "authority_ceiling": "INHERIT_ONLY",
+      "side_effects": [
+        "local_readonly"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 900,
+        "minutes": 4
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "context_state",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.8,
+        "U": 0.85,
+        "F": 0.9,
+        "I": 0.7
+      },
+      "contract": {
+        "inputs": [
+          "task_profile",
+          "canonical_objects_or_pointers",
+          "source_bound_seed",
+          "authority_boundaries"
+        ],
+        "outputs": [
+          "context_view",
+          "read_set",
+          "freshness_state",
+          "seed_reference",
+          "holds"
+        ],
+        "preconditions": [
+          "seed_captured_before_formalization_or_marked_reconstructed"
+        ],
+        "verification_gate": "read_receipt_and_freshness_check",
+        "falsifier": "projection_promoted_to_canonical_or_seed_used_as_evidence"
+      }
+    },
+    {
+      "id": "continuation_ledger",
+      "title": "Lawful resumption and provenance-preserving handoff",
+      "legacy": [
+        "STEWARD",
+        "TRACE"
+      ],
+      "disposition": "merged",
+      "lineage_note": "STEWARD's continuation boundary and TRACE's execution provenance merged: provenance-preserving handoff precedes any continuation decision; requires interface_equivalence when regime identity matters.",
+      "tags": [
+        "continuation",
+        "resume",
+        "handoff",
+        "provenance",
+        "receipt",
+        "recovery"
+      ],
+      "authority_ceiling": "CLAIM_SCOPED",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "low",
+        "tokens": 400,
+        "minutes": 2
+      },
+      "requires_tools": [],
+      "requires_capabilities": [
+        "interface_equivalence"
+      ],
+      "redundancy_key": "continuity_trace",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.8,
+        "U": 0.75,
+        "F": 0.85,
+        "I": 0.6
+      },
+      "contract": {
+        "inputs": [
+          "run_state",
+          "frozen_contract",
+          "execution_events",
+          "environment_relation"
+        ],
+        "outputs": [
+          "continuation_decision",
+          "inheritance_boundary",
+          "semantic_handoff",
+          "delivery_receipt"
+        ],
+        "preconditions": [
+          "environment_relation_available"
+        ],
+        "verification_gate": "receipt_replay_and_state_readback",
+        "falsifier": "continuity_before_equivalence_or_silenced_failure"
+      }
+    },
+    {
+      "id": "formal_analysis",
+      "title": "Formal structure, invariant and obstruction analysis",
+      "legacy": [
+        "AXIOM"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "AXIOM contract kept: declared formal constitution, invariants, obstructions, theorem candidates; no empirical authority.",
+      "tags": [
+        "formal",
+        "formula",
+        "proof",
+        "invariant",
+        "obstruction",
+        "derivation"
+      ],
+      "authority_ceiling": "CLAIM_SCOPED",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 1500,
+        "minutes": 6
+      },
+      "requires_tools": [
+        "python3"
+      ],
+      "requires_capabilities": [],
+      "redundancy_key": "formal_check",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.95,
+        "U": 0.8,
+        "F": 0.8,
+        "I": 0.8
+      },
+      "contract": {
+        "inputs": [
+          "goal_explanandum_lock",
+          "declared_objects_rules_state",
+          "candidate_invariants",
+          "candidate_obstructions",
+          "registered_counterexamples"
+        ],
+        "outputs": [
+          "invariant_ledger",
+          "obstruction_ledger",
+          "theorem_candidates",
+          "structure_receipt"
+        ],
+        "preconditions": [
+          "domain_and_quantifiers_declared"
+        ],
+        "verification_gate": "counterexample_or_proof_trace",
+        "falsifier": "registered_counterexample_ignored_or_theorem_candidate_called_truth"
+      }
+    },
+    {
+      "id": "interface_equivalence",
+      "title": "Interface delta and claim-scoped environment equivalence",
+      "legacy": [
+        "ADAPTER",
+        "HARBOR"
+      ],
+      "disposition": "merged",
+      "lineage_note": "ADAPTER's protocol delta and HARBOR's environment-regime relation merged: interface delta must precede equivalence comparison when the comparison depends on the interface.",
+      "tags": [
+        "interface",
+        "environment",
+        "equivalence",
+        "protocol",
+        "migration",
+        "compatibility"
+      ],
+      "authority_ceiling": "CLAIM_SCOPED",
+      "side_effects": [
+        "local_readonly"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 900,
+        "minutes": 4
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "interface_environment",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.85,
+        "U": 0.75,
+        "F": 0.85,
+        "I": 0.65
+      },
+      "contract": {
+        "inputs": [
+          "source_contract",
+          "target_contract",
+          "environment_a",
+          "environment_b"
+        ],
+        "outputs": [
+          "protocol_delta",
+          "environment_relation",
+          "claim_scope",
+          "test_root"
+        ],
+        "preconditions": [
+          "both_environments_declared"
+        ],
+        "verification_gate": "registered_equivalence_test_root",
+        "falsifier": "equivalence_claimed_on_the_wrong_interface_or_without_test_root"
+      }
+    },
+    {
+      "id": "representation_reframe",
+      "title": "Freeze-preserving representation or formulation change",
+      "legacy": [
+        "PIVOT"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "PIVOT contract kept: trigger, shadow-only or no-trigger; representation proposals cannot mutate the frozen measurement or explanandum.",
+      "tags": [
+        "representation",
+        "reframe",
+        "counterexample",
+        "falsifier",
+        "reformulation"
+      ],
+      "authority_ceiling": "NONE",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "low",
+        "tokens": 400,
+        "minutes": 2
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "counterexample_generation",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.75,
+        "U": 0.7,
+        "F": 0.85,
+        "I": 0.6
+      },
+      "contract": {
+        "inputs": [
+          "task_explanandum",
+          "current_representation",
+          "rival_representations",
+          "freeze_or_evidence_blocker_state"
+        ],
+        "outputs": [
+          "trigger_or_shadow_or_no_trigger",
+          "representation_proposal",
+          "later_missed_value_label"
+        ],
+        "preconditions": [
+          "explanandum_locked"
+        ],
+        "verification_gate": "original_representation_comparison",
+        "falsifier": "freeze_or_authority_violation_or_false_positive_router_call"
+      }
+    },
+    {
+      "id": "research_communication",
+      "title": "Evidence-bound rhetorical planning, prose editing and prose evaluation",
+      "legacy": [
+        "RHETOR",
+        "HUMANIZER",
+        "KWRITE"
+      ],
+      "disposition": "merged",
+      "lineage_note": "RHETOR's audience-bound plan, HUMANIZER's intent-bound edit and KWRITE's provenance-bound evaluation merged; none grants factual authority.",
+      "tags": [
+        "writing",
+        "draft",
+        "paper",
+        "prose",
+        "edit",
+        "style",
+        "communication",
+        "evaluation"
+      ],
+      "authority_ceiling": "NONE",
+      "side_effects": [
+        "local_readonly"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 1500,
+        "minutes": 6
+      },
+      "requires_tools": [
+        "python3"
+      ],
+      "requires_capabilities": [],
+      "redundancy_key": "prose_pipeline",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.8,
+        "U": 0.9,
+        "F": 0.85,
+        "I": 0.65
+      },
+      "contract": {
+        "inputs": [
+          "target_audience",
+          "typed_claims",
+          "evidence_pointers",
+          "author_anchors",
+          "claim_locks"
+        ],
+        "outputs": [
+          "rhetorical_plan",
+          "edited_text",
+          "preservation_audit",
+          "evaluation_receipt"
+        ],
+        "preconditions": [
+          "claims_typed_with_evidence_pointers"
+        ],
+        "verification_gate": "paper_gate_or_slop_gate_and_preservation_audit",
+        "falsifier": "emphasis_or_style_used_as_evidence_or_claim_strengthened"
+      }
+    },
+    {
+      "id": "research_control",
+      "title": "Research control: loop triage, branch and stop decisions",
+      "legacy": [
+        "RAVEL",
+        "ORBIT"
+      ],
+      "disposition": "merged",
+      "lineage_note": "RAVEL's loop control and ORBIT's task-local branch scheduling are one control capability; research_control may not upgrade evidence.",
+      "tags": [
+        "loop",
+        "priority",
+        "schedule",
+        "stop",
+        "branch",
+        "triage",
+        "routing"
+      ],
+      "authority_ceiling": "CLAIM_SCOPED",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "low",
+        "tokens": 300,
+        "minutes": 2
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "loop_control",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.8,
+        "U": 0.85,
+        "F": 0.95,
+        "I": 0.7
+      },
+      "contract": {
+        "inputs": [
+          "goal_and_explanandum",
+          "current_research_state",
+          "candidate_branches",
+          "blocking_gates",
+          "available_evidence_and_cost"
+        ],
+        "outputs": [
+          "branch_choice",
+          "next_action",
+          "stopping_or_hold_state",
+          "promotion_hold_reject_transition",
+          "decision_receipt"
+        ],
+        "preconditions": [
+          "goal_locked"
+        ],
+        "verification_gate": "m37_three_role_and_decision_receipt",
+        "falsifier": "changes_gates_after_outcomes_or_treats_branch_choice_as_proof"
+      }
+    },
+    {
+      "id": "source_discovery",
+      "title": "Gap-directed canonical-first source discovery",
+      "legacy": [
+        "SCOUT"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "SCOUT contract kept: bounded high-recall discovery with provenance, access status and evidence ceiling; no claim admission.",
+      "tags": [
+        "literature",
+        "source",
+        "intake",
+        "discovery",
+        "citation",
+        "archive"
+      ],
+      "authority_ceiling": "NONE",
+      "side_effects": [
+        "local_readonly"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 1200,
+        "minutes": 5
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "source_search",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.85,
+        "U": 0.85,
+        "F": 0.85,
+        "I": 0.8
+      },
+      "contract": {
+        "inputs": [
+          "query_or_claim_need",
+          "scope",
+          "source_constraints",
+          "search_budget",
+          "freshness_requirements"
+        ],
+        "outputs": [
+          "candidate_sources",
+          "selected_sources",
+          "provenance_access_status",
+          "supports",
+          "does_not_support",
+          "search_debt"
+        ],
+        "preconditions": [
+          "source_need_declared"
+        ],
+        "verification_gate": "source_identity_and_access_receipt",
+        "falsifier": "search_hit_promoted_to_evidence_or_rank_used_as_authority"
+      }
+    },
+    {
+      "id": "synthesis",
+      "title": "Provenance-preserving synthesis across typed branches",
+      "legacy": [
+        "MOSAIC"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "MOSAIC contract kept: compose branches without authority union; preserve conflicts and HOLDs; common ancestors are not double counted.",
+      "tags": [
+        "synthesis",
+        "merge",
+        "branches",
+        "conflict",
+        "combine"
+      ],
+      "authority_ceiling": "INHERIT_ONLY",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "low",
+        "tokens": 500,
+        "minutes": 2
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "branch_synthesis",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.7,
+        "U": 0.75,
+        "F": 0.9,
+        "I": 0.6
+      },
+      "contract": {
+        "inputs": [
+          "typed_branch_outputs",
+          "provenance_roots",
+          "per_claim_status",
+          "authority_ceilings",
+          "conflicts"
+        ],
+        "outputs": [
+          "provenance_preserving_synthesis",
+          "claim_wise_recomposition_map",
+          "preserved_conflicts_holds"
+        ],
+        "preconditions": [
+          "inputs_typed_with_provenance"
+        ],
+        "verification_gate": "claim_wise_ceiling_and_conflict_preservation_check",
+        "falsifier": "authority_union_by_merge_or_hold_erasure"
+      }
+    }
+  ],
+  "legacy_lineage": [
+    {
+      "legacy": "ADAPTER",
+      "capability": "interface_equivalence",
+      "disposition": "merged",
+      "consumer_obligation": "interface delta precedes equivalence comparison when comparison depends on the interface (ADAPTER -> HARBOR)"
+    },
+    {
+      "legacy": "ATLAS",
+      "capability": "context_custody",
+      "disposition": "merged",
+      "consumer_obligation": "canonical longitudinal semantic state and genealogy; authority remains with Courts, sources and receipts"
+    },
+    {
+      "legacy": "AXIOM",
+      "capability": "formal_analysis",
+      "disposition": "preserved",
+      "consumer_obligation": "declared formal constitution, invariants, obstructions, theorem candidates; no empirical authority"
+    },
+    {
+      "legacy": "CACHE",
+      "capability": "context_custody",
+      "disposition": "merged",
+      "consumer_obligation": "minimum sufficient fresh context; may inherit but never create authority"
+    },
+    {
+      "legacy": "COURT",
+      "capability": "admission_adjudication",
+      "disposition": "merged",
+      "consumer_obligation": "claim-scoped adjudication against a predeclared charter and evidence roots"
+    },
+    {
+      "legacy": "FORGE",
+      "capability": "artifact_build",
+      "disposition": "preserved",
+      "consumer_obligation": "reproducible artifact construction with tests, manifest and integrity; build success is not science"
+    },
+    {
+      "legacy": "HARBOR",
+      "capability": "interface_equivalence",
+      "disposition": "merged",
+      "consumer_obligation": "claim-scoped environment or measurement-regime equivalence backed by a registered test root"
+    },
+    {
+      "legacy": "HUMANIZER",
+      "capability": "research_communication",
+      "disposition": "merged",
+      "consumer_obligation": "intent-bound prose editing preserving claims, evidence, literals and author choices"
+    },
+    {
+      "legacy": "KWRITE",
+      "capability": "research_communication",
+      "disposition": "merged",
+      "consumer_obligation": "provenance-bound, blinded, position-balanced prose evaluation without generating prose"
+    },
+    {
+      "legacy": "LANTERN",
+      "capability": "adversarial_probe",
+      "disposition": "preserved",
+      "consumer_obligation": "bounded hostile countermodels and falsifiers; no adjudication authority"
+    },
+    {
+      "legacy": "MOSAIC",
+      "capability": "synthesis",
+      "disposition": "preserved",
+      "consumer_obligation": "provenance-preserving composition; preserve conflicts and HOLDs; no authority union"
+    },
+    {
+      "legacy": "NAPKIN",
+      "capability": "context_custody",
+      "disposition": "absorbed",
+      "consumer_obligation": "raw motivating seed preserved before formalization (absorbed as source-bound seed field in context_custody)"
+    },
+    {
+      "legacy": "ORBIT",
+      "capability": "research_control",
+      "disposition": "merged",
+      "consumer_obligation": "bounded branch topology, dependencies, budgets, stop states and merge contracts"
+    },
+    {
+      "legacy": "PIVOT",
+      "capability": "representation_reframe",
+      "disposition": "preserved",
+      "consumer_obligation": "prospective representation change preserving the frozen explanandum"
+    },
+    {
+      "legacy": "PRISM",
+      "capability": "admission_adjudication",
+      "disposition": "merged",
+      "consumer_obligation": "perspective, evidence-class and authority-domain separation without replication claims"
+    },
+    {
+      "legacy": "RAVEL",
+      "capability": "research_control",
+      "disposition": "merged",
+      "consumer_obligation": "iterative research control, stopping and promotion/hold/reject transitions without evidence upgrade"
+    },
+    {
+      "legacy": "RHETOR",
+      "capability": "research_communication",
+      "disposition": "merged",
+      "consumer_obligation": "evidence-bound rhetorical plan for a declared audience; no claim strengthening"
+    },
+    {
+      "legacy": "SCOUT",
+      "capability": "source_discovery",
+      "disposition": "preserved",
+      "consumer_obligation": "canonical-first high-recall source discovery with provenance and access status"
+    },
+    {
+      "legacy": "SENTINEL",
+      "capability": "admission_adjudication",
+      "disposition": "merged",
+      "consumer_obligation": "capability, permission, evidence-entry and risk gate before consequential action"
+    },
+    {
+      "legacy": "STEWARD",
+      "capability": "continuation_ledger",
+      "disposition": "merged",
+      "consumer_obligation": "lawful continuation and inheritance boundary for the same run"
+    },
+    {
+      "legacy": "TRACE",
+      "capability": "continuation_ledger",
+      "disposition": "merged",
+      "consumer_obligation": "execution provenance, recoverable handoff and delivery receipt"
+    }
+  ],
+  "adapters": [
+    {
+      "id": "code_rigor",
+      "capability": "artifact_build",
+      "kind": "external_harness",
+      "purpose": "deterministic anti-vibe-coding gates for built code",
+      "command": "python3 {path} check {target} --format json"
+    },
+    {
+      "id": "research_sql",
+      "capability": "context_custody",
+      "kind": "external_harness",
+      "purpose": "freshness-checked code/doc index and FTS for context assembly",
+      "command": "python3 {path} check-fresh --db {db}"
+    },
+    {
+      "id": "table_ref",
+      "capability": "context_custody",
+      "kind": "external_harness",
+      "purpose": "hierarchical lossless reference view for large tables",
+      "command": "python3 {path} summary {db}"
+    },
+    {
+      "id": "paper_gate",
+      "capability": "research_communication",
+      "kind": "external_harness",
+      "purpose": "claim-citation-boundary-reproducibility gate for a manuscript",
+      "command": "python3 {path} {target} --stage review"
+    },
+    {
+      "id": "slop_gate",
+      "capability": "research_communication",
+      "kind": "external_harness",
+      "purpose": "zero-token Korean/English AI-slop hard gate",
+      "command": "python3 {path} {target}"
+    },
+    {
+      "id": "jev_review",
+      "capability": "admission_adjudication",
+      "kind": "external_harness",
+      "purpose": "standalone LIRA/JEV, M8 and M37 review protocol",
+      "command": "read {path}"
+    }
+  ]
+}

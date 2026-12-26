@@ -1,0 +1,32 @@
+{
+  "request_id": "adversarial-roles-missing",
+  "goal": "Formula verification without the auditor role.",
+  "bottleneck": {
+    "id": "formula_verification",
+    "title": "formula verification",
+    "tags": [
+      "formula",
+      "counterexample"
+    ]
+  },
+  "available_tools": [
+    "python3",
+    "node"
+  ],
+  "permissions": {
+    "allowed_side_effects": [
+      "none",
+      "local_readonly",
+      "local_write"
+    ],
+    "allowed_authority": "CLAIM_SCOPED"
+  },
+  "budget": {
+    "tokens": 8000,
+    "minutes": 30
+  },
+  "roles": {
+    "designer": "Make the smallest complete plan, state how it works and the expected decision change.",
+    "skeptical": "Attack selection bias and overclaiming; supply at least one admissible counterexample."
+  }
+}

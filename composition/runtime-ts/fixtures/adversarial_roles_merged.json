@@ -1,0 +1,33 @@
+{
+  "request_id": "adversarial-roles-merged",
+  "goal": "Designer and skeptical roles copied as one sentence.",
+  "bottleneck": {
+    "id": "formula_verification",
+    "title": "formula verification",
+    "tags": [
+      "formula",
+      "counterexample"
+    ]
+  },
+  "available_tools": [
+    "python3",
+    "node"
+  ],
+  "permissions": {
+    "allowed_side_effects": [
+      "none",
+      "local_readonly",
+      "local_write"
+    ],
+    "allowed_authority": "CLAIM_SCOPED"
+  },
+  "budget": {
+    "tokens": 8000,
+    "minutes": 30
+  },
+  "roles": {
+    "designer": "Run the check and report the result.",
+    "skeptical": "Run the check and report the result.",
+    "auditor": "Match commit SHA, CI result, test counts and the reproduction command; leave unverified items null."
+  }
+}

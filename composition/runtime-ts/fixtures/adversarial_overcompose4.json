@@ -1,0 +1,35 @@
+{
+  "request_id": "adversarial-overcompose4",
+  "goal": "Four required tags whose sole coverers are four different capabilities (cap is 3).",
+  "bottleneck": {
+    "id": "four_way_bottleneck",
+    "title": "four way bottleneck",
+    "tags": [
+      "formula",
+      "counterexample",
+      "code",
+      "interface"
+    ]
+  },
+  "available_tools": [
+    "python3",
+    "node"
+  ],
+  "permissions": {
+    "allowed_side_effects": [
+      "none",
+      "local_readonly",
+      "local_write"
+    ],
+    "allowed_authority": "CLAIM_SCOPED"
+  },
+  "budget": {
+    "tokens": 20000,
+    "minutes": 60
+  },
+  "roles": {
+    "designer": "Make the smallest complete plan, state how it works and the expected decision change.",
+    "skeptical": "Attack selection bias and overclaiming; supply at least one admissible counterexample.",
+    "auditor": "Match commit SHA, CI result, test counts and the reproduction command; leave unverified items null."
+  }
+}
