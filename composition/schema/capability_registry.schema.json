@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WhoSia/Skill-Workshop/composition/schema/capability_registry.schema.json",
+  "title": "Skill-Workshop capability registry",
+  "type": "object",
+  "required": ["schema_version", "registry_id", "legacy_skill_count", "capability_count", "authority_rank", "side_effect_order", "defaults", "capabilities", "legacy_lineage", "adapters"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "registry_id": {"type": "string", "minLength": 1},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "basis": {"type": "string"},
+    "legacy_skill_count": {"type": "integer", "minimum": 0},
+    "capability_count": {"type": "integer", "minimum": 1},
+    "authority_rank": {
+      "type": "object",
+      "required": ["NONE", "INHERIT_ONLY", "CLAIM_SCOPED", "ROOT_AUTHORITY"],
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "side_effect_order": {"type": "array", "items": {"enum": ["none", "local_readonly", "local_write", "external_write"]}, "minItems": 4, "maxItems": 4},
+    "defaults": {
+      "type": "object",
+      "required": ["p0_if_missing", "stale_after_days", "max_composition_size", "regret_low", "regret_med"],
+      "additionalProperties": false,
+      "properties": {
+        "p0_if_missing": {"enum": ["PASS", "CHECK", "BLOCK"]},
+        "stale_after_days": {"type": "number", "minimum": 0},
+        "max_composition_size": {"type": "integer", "minimum": 1},
+        "regret_low": {"type": "number", "minimum": 0, "maximum": 1},
+        "regret_med": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "tags", "legacy", "disposition", "lineage_note", "authority_ceiling", "side_effects", "cost", "requires_tools", "requires_capabilities", "redundancy_key", "prior", "contract"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "title": {"type": "string", "minLength": 1},
+          "legacy": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "disposition": {"enum": ["preserved", "merged", "split", "absorbed"]},
+          "lineage_note": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9_-]+$"}, "minItems": 1, "uniqueItems": true},
+          "authority_ceiling": {"enum": ["NONE", "INHERIT_ONLY", "CLAIM_SCOPED", "ROOT_AUTHORITY"]},
+          "side_effects": {"type": "array", "items": {"enum": ["none", "local_readonly", "local_write", "external_write"]}, "minItems": 1, "uniqueItems": true},
+          "cost": {
+            "type": "object",
+            "required": ["cls", "tokens", "minutes"],
+            "additionalProperties": false,
+            "properties": {
+              "cls": {"enum": ["low", "medium", "high"]},
+              "tokens": {"type": "integer", "minimum": 0},
+              "minutes": {"type": "number", "minimum": 0}
+            }
+          },
+          "requires_tools": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "requires_capabilities": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "redundancy_key": {"type": "string", "minLength": 1},
+          "prior": {
+            "type": "object",
+            "required": ["p0", "S", "U", "F", "I"],
+            "additionalProperties": false,
+            "properties": {
+              "p0": {"enum": ["PASS", "CHECK", "BLOCK"]},
+              "S": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "U": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "F": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "I": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+            }
+          },
+          "contract": {
+            "type": "object",
+            "required": ["inputs", "outputs", "preconditions", "verification_gate", "falsifier"],
+            "additionalProperties": false,
+            "properties": {
+              "inputs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+              "outputs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+              "preconditions": {"type": "array", "items": {"type": "string"}},
+              "verification_gate": {"type": "string", "minLength": 1},
+              "falsifier": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "legacy_lineage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["legacy", "capability", "disposition", "consumer_obligation"],
+        "additionalProperties": false,
+        "properties": {
+          "legacy": {"type": "string"},
+          "capability": {"type": "string"},
+          "disposition": {"enum": ["preserved", "merged", "split", "absorbed", "retired"]},
+          "consumer_obligation": {"type": "string"}
+        }
+      }
+    },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "capability", "kind", "purpose", "command"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "capability": {"type": "string"},
+          "kind": {"enum": ["external_harness"]},
+          "purpose": {"type": "string"},
+          "command": {"type": "string"}
+        }
+      }
+    }
+  }
+}
