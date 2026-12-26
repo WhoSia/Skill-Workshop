@@ -65,4 +65,4 @@ An unbound hook is reported as `unbound` and never blocks composition.
 - `engine-rs`: 15 tests (4 JSON codec unit tests, 11 kernel/integration tests). `runtime-ts`: 39 tests (registry, 5 scenarios, 13 adversarial, feedback transitions, CLI). All fixtures are synthetic; these are functional checks of the rules, not model effectiveness results.
 - Prior axes and request judgments are ordinal `0–1` estimates, not probabilities. `null` stays `null`; no composite score is computed.
 - `capability_registry.json` records lineage and intended contracts; equivalence with legacy 2.4.4 consumer behavior was not tested and no Research OS consumer was migrated.
-- No GitHub Actions workflow was added by this directory (repository workflow ownership is separate).
+- `.github/workflows/composition-ci.yml` runs the Rust core, TypeScript runtime, Node script and packaging tests on every push to `main`; only after all jobs pass does it publish the rolling `latest` release bundle. See [docs/DOWNLOAD_FOR_AGENTS.md](../docs/DOWNLOAD_FOR_AGENTS.md).

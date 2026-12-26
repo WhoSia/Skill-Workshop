@@ -44,3 +44,24 @@ Provisional estimates, not performance measurements. P=.25R+.35V+.15E+.15F+.10(1
 | Claim production release | .70 | .55 | .20 | .30 | .75 | hold |
 
 Next product improvement: test actual instruction behavior on fresh tasks and reduce redundant skill guidance, rather than expand the helper roster. No Actions invocation or production migration.
+
+## Deterministic release bundle
+
+`build_release_bundle.py` builds the rolling `latest` release assets from a single Git commit. It reads every tracked blob at that commit through Git (never the working tree), excludes `.github/`, and writes sorted, fixed-metadata archives under the `skill-workshop/` root:
+
+```sh
+python -m unittest discover -s packaging -p "test_build_release_bundle.py"
+python packaging/build_release_bundle.py --output-dir dist --commit "$(git rev-parse HEAD)"
+```
+
+Outputs in `--output-dir` (refuses to overwrite existing files):
+
+- `skill-workshop-bundle.zip` (stored, 1980-01-01 timestamps, mode 0644, sorted members)
+- `skill-workshop-bundle.tar.gz` (USTAR, mtime 0, uid/gid 0, gzip mtime 0 and no filename)
+- `manifest.json` (version, source commit, file/byte counts, archive sizes and SHA-256, entry points, usage snippets for ChatGPT / Claude / Muse / Pickle, limits)
+- `SHA256SUMS.txt` (standard `sha256sum -c` lines for `manifest.json` and both archives)
+- `RELEASE_NOTES.md` (release body used by CI)
+
+Two builds from the same commit are byte-identical. Reading pinned blobs means a dirty checkout or later commits do not change a pinned build. The bundle is source and instructions only: no skill is installed or executed, the composition runtime still builds with `cargo` and Node >= 22.6, and nothing here is a host-certified plugin or a replacement for 2.4.4.
+
+`.github/workflows/composition-ci.yml` runs the Rust, TypeScript, Node script and packaging tests on push to `main`; after all jobs pass, the `release` job publishes the artifacts to the `latest` GitHub Release, then re-downloads them from the public release URL and verifies `sha256sum -c SHA256SUMS.txt`.

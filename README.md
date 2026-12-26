@@ -6,6 +6,28 @@ Skill-Workshop is an experimental framework for extending the research capabilit
 
 Its objective is not to replace human researchers or merely automate repetitive tasks, but to establish a productive research system in which human judgment, model intelligence, specialized skills, and computational tools work together.
 
+## Download the latest bundle
+
+Every push to `main` that passes CI publishes a rolling GitHub Release tagged [`latest`](https://github.com/WhoSia/Skill-Workshop/releases/tag/latest) with a deterministic source bundle and checksums:
+
+| Asset | One-click download |
+| --- | --- |
+| ZIP bundle | <https://github.com/WhoSia/Skill-Workshop/releases/download/latest/skill-workshop-bundle.zip> |
+| tar.gz bundle | <https://github.com/WhoSia/Skill-Workshop/releases/download/latest/skill-workshop-bundle.tar.gz> |
+| Manifest (commit, sizes, SHA-256, usage snippets) | <https://github.com/WhoSia/Skill-Workshop/releases/download/latest/manifest.json> |
+| SHA-256 checksums | <https://github.com/WhoSia/Skill-Workshop/releases/download/latest/SHA256SUMS.txt> |
+
+```bash
+base=https://github.com/WhoSia/Skill-Workshop/releases/download/latest
+mkdir -p skill-workshop-download && cd skill-workshop-download
+curl -fsSL -O "$base/SHA256SUMS.txt" -O "$base/manifest.json" -O "$base/skill-workshop-bundle.tar.gz"
+sha256sum -c SHA256SUMS.txt --ignore-missing
+tar -xzf skill-workshop-bundle.tar.gz
+# then read skill-workshop/prototypes/portable/workshop/SKILL.md
+```
+
+Quick notes for ChatGPT, Claude, Muse and Pickle: [docs/DOWNLOAD_FOR_AGENTS.md](docs/DOWNLOAD_FOR_AGENTS.md). The bundle carries source and instructions only: the lightweight `prototypes/portable/workshop/` skill needs no runtime, while the `composition/` prototype runtime builds with Rust (`cargo`) and Node >= 22.6. `latest` is a rolling tag — each green `main` build re-uploads the assets in place, so check the commit and SHA-256 values in `manifest.json` (or the `SHA256SUMS.txt` file) before use.
+
 ## Research Objectives
 
 - Develop semi-autonomous research workflows that preserve the researcher's original intent.
