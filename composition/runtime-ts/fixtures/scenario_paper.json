@@ -1,0 +1,33 @@
+{
+  "request_id": "scenario-paper-writing",
+  "goal": "Write the results section with claim-scoped evidence pointers and an audience-bound plan.",
+  "bottleneck": {
+    "id": "paper_writing",
+    "title": "paper writing",
+    "tags": [
+      "writing",
+      "claim"
+    ]
+  },
+  "available_tools": [
+    "python3",
+    "node"
+  ],
+  "permissions": {
+    "allowed_side_effects": [
+      "none",
+      "local_readonly",
+      "local_write"
+    ],
+    "allowed_authority": "ROOT_AUTHORITY"
+  },
+  "budget": {
+    "tokens": 10000,
+    "minutes": 40
+  },
+  "roles": {
+    "designer": "Make the smallest complete plan, state how it works and the expected decision change.",
+    "skeptical": "Attack selection bias and overclaiming; supply at least one admissible counterexample.",
+    "auditor": "Match commit SHA, CI result, test counts and the reproduction command; leave unverified items null."
+  }
+}

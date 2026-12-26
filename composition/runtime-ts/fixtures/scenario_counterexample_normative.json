@@ -1,0 +1,28 @@
+{
+  "request_id": "scenario-counterexample-to-normative",
+  "goal": "A counterexample broke the conjecture; reframe the representation to ask what ought to be required.",
+  "bottleneck": {
+    "id": "counterexample_to_normative",
+    "title": "counterexample to normative",
+    "tags": [
+      "counterexample",
+      "representation"
+    ]
+  },
+  "available_tools": [],
+  "permissions": {
+    "allowed_side_effects": [
+      "none"
+    ],
+    "allowed_authority": "NONE"
+  },
+  "budget": {
+    "tokens": 8000,
+    "minutes": 30
+  },
+  "roles": {
+    "designer": "Make the smallest complete plan, state how it works and the expected decision change.",
+    "skeptical": "Attack selection bias and overclaiming; supply at least one admissible counterexample.",
+    "auditor": "Match commit SHA, CI result, test counts and the reproduction command; leave unverified items null."
+  }
+}

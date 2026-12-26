@@ -1,0 +1,109 @@
+{
+  "request_id": "scenario-formula-verification",
+  "goal": "Verify the claimed closed form on the declared finite domain before a proof step uses it.",
+  "bottleneck": {
+    "id": "formula_verification",
+    "title": "formula verification",
+    "tags": [
+      "formula",
+      "counterexample"
+    ]
+  },
+  "available_tools": [
+    "python3",
+    "node"
+  ],
+  "permissions": {
+    "allowed_side_effects": [
+      "none",
+      "local_readonly",
+      "local_write"
+    ],
+    "allowed_authority": "CLAIM_SCOPED"
+  },
+  "budget": {
+    "tokens": 8000,
+    "minutes": 30
+  },
+  "roles": {
+    "designer": "Make the smallest complete plan, state how it works and the expected decision change.",
+    "skeptical": "Attack selection bias and overclaiming; supply at least one admissible counterexample.",
+    "auditor": "Match commit SHA, CI result, test counts and the reproduction command; leave unverified items null."
+  },
+  "open_loops": [
+    {
+      "id": "L-F1",
+      "title": "check closed form on N<=12",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.92,
+        "U": 0.85,
+        "F": 0.88,
+        "I": 0.75
+      },
+      "age_days": 1
+    },
+    {
+      "id": "L-F2",
+      "title": "repeat closed form check (duplicate)",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.8,
+        "U": 0.7,
+        "F": 0.7,
+        "I": 0.6
+      },
+      "dedupe_key": "check closed form on n<=12"
+    },
+    {
+      "id": "L-F3",
+      "title": "publish result (waits for owner approval)",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.99,
+        "U": 0.99,
+        "F": 0.99,
+        "I": 0.99
+      },
+      "blocked_on": "human_approval"
+    },
+    {
+      "id": "L-F4",
+      "title": "polish abstract",
+      "tags": [
+        "style"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.6,
+        "U": 0.6,
+        "F": 0.8,
+        "I": 0.15
+      }
+    },
+    {
+      "id": "L-F5",
+      "title": "old parameter sweep",
+      "tags": [
+        "formula"
+      ],
+      "p0": "PASS",
+      "axes": {
+        "S": 0.7,
+        "U": 0.6,
+        "F": 0.8,
+        "I": 0.2
+      },
+      "age_days": 30
+    }
+  ]
+}
