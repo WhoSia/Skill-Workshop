@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/json",
+}
+
+import {
+  "whosia/skill_workshop_manifest_pilot" @pilot,
+} for "test"

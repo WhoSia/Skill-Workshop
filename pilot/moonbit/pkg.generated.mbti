@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "whosia/skill_workshop_manifest_pilot"
+
+// Values
+pub fn validate_manifest(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
