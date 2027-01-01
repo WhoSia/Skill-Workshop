@@ -4,7 +4,7 @@ Public repo. Read this first, then only the file your task needs. `README.md` ow
 
 ## Where things are
 - Overview, rolling `latest` release bundle (ZIP/tar.gz/manifest/SHA256SUMS): `README.md`; agent download notes: `docs/DOWNLOAD_FOR_AGENTS.md`.
-- Candidate skills (13): `candidates/<name>/SKILL.md`. Portable workshop skill: `prototypes/portable/workshop/SKILL.md`.
+- Candidate skills (15): `candidates/<name>/SKILL.md`. Portable workshop skill: `prototypes/portable/workshop/SKILL.md`.
 - Adaptive Research Composition prototype: `composition/README.md`, `composition/SPEC.md`, `composition/capability_registry.json`,
   `composition/engine-rs/` (Rust `sw-core`, std only), `composition/runtime-ts/` (TypeScript strict runtime), `composition/schema/`.
 - Experiments: `experiments/bounded-control/*.mjs` (+ `*.test.mjs`; see its `README.md`). Evaluation: `evaluation/`.
