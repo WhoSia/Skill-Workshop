@@ -70,3 +70,38 @@ test('links inside fenced blocks and inline code are ignored', () => {
   assert.equal(r.status, 'PASS');
   assert.deepEqual(r.links, { wiki: 2, markdown: 0, resolved: 2, broken: 0, ambiguous: 0 });
 });
+
+test('alias, heading and embed forms resolve to the same target', () => {
+  const root = vault({ 'a.md': '[[b|Bee]] [[b#Part]] ![[b]] [x](b.md#part)\n', 'b.md': '[[a]]\n' });
+  const r = auditLinks(root);
+  assert.equal(r.status, 'PASS');
+  assert.equal(r.links.resolved, 5);
+  assert.equal(r.oneWay.length, 0);
+});
+
+test('relative links resolve from the source folder, including non-Markdown files', () => {
+  const root = vault({ 'index.md': '[[notes/deep]]\n', 'notes/deep.md': '[home](../index.md) and [data](../files/data.csv)\n', 'files/data.csv': 'a,b\n' });
+  const r = auditLinks(root);
+  assert.equal(r.status, 'PASS');
+  assert.equal(r.links.resolved, 3);
+  assert.deepEqual(r.orphans, []);
+});
+
+test('extractLinks and stripCode keep the documented forms', () => {
+  assert.equal(stripCode('a `x` b\n```\nc\n```\nd'), 'a  b\n\n\n\nd');
+  const links = extractLinks('[[A|alias]] [[B#H]] [t](c.md "title") [e](https://x.y)');
+  assert.deepEqual(links.wiki.map(l => l.target), ['A', 'B']);
+  assert.deepEqual(links.markdown.map(l => l.target), ['c.md']);
+});
+
+test('CLI prints a JSON report with exit 0, 1 or 2', () => {
+  const run = (...args) => spawnSync(process.execPath, [MODULE, ...args], { encoding: 'utf8' });
+  const clean = run('--root', vault({ 'a.md': '[[b]]\n', 'b.md': '[[a]]\n' }));
+  assert.equal(clean.status, 0);
+  assert.equal(JSON.parse(clean.stdout).status, 'PASS');
+  const broken = run('--root', vault({ 'a.md': '[[missing]]\n' }));
+  assert.equal(broken.status, 1);
+  assert.equal(JSON.parse(broken.stdout).broken[0].target, 'missing');
+  assert.equal(run('--root', path.join(os.tmpdir(), 'sw-la-does-not-exist-7f3a')).status, 2);
+  assert.equal(run('--root', os.tmpdir(), '--bogus').status, 2);
+});
