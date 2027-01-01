@@ -83,3 +83,72 @@ export function auditLinks(root, options = {}) {
   for (const file of markdown) {
     const text = fs.readFileSync(path.join(root, file), 'utf8');
     texts.set(file, text);
+    const { wiki, markdown: md } = extractLinks(text);
+    wikiCount += wiki.length;
+    markdownCount += md.length;
+    for (const link of wiki) {
+      const hits = resolveWiki(link.target);
+      if (hits.length === 1) { linksFrom.get(file).add(hits[0]); resolvedCount++; }
+      else if (hits.length === 0) broken.push({ from: file, raw: link.raw, target: link.target });
+      else ambiguous.push({ from: file, raw: link.raw, target: link.target, candidates: hits });
+    }
+    for (const link of md) {
+      const hit = resolveMarkdown(file, link.target);
+      if (hit) { linksFrom.get(file).add(hit); resolvedCount++; }
+      else broken.push({ from: file, raw: link.raw, target: link.target });
+    }
+  }
+
+  const inbound = new Map(markdown.map(f => [f, new Set()]));
+  for (const [from, targets] of linksFrom) for (const to of targets) if (to !== from && inbound.has(to)) inbound.get(to).add(from);
+  const orphans = markdown.filter(f => inbound.get(f).size === 0);
+
+  const oneWay = [];
+  for (const [from, targets] of linksFrom) for (const to of targets) {
+    if (to === from || !linksFrom.has(to)) continue;
+    if (!linksFrom.get(to).has(from)) oneWay.push({ from, to });
+  }
+  oneWay.sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
+
+  const oversized = [];
+  for (const file of markdown) {
+    const words = texts.get(file).split(/\s+/).filter(Boolean).length;
+    if (words > maxWords) oversized.push({ path: file, words, limit: maxWords });
+  }
+
+  const errors = broken.length + ambiguous.length;
+  const warnings = orphans.length + oneWay.length + oversized.length;
+  return {
+    schema: SCHEMA, root, maxWords, strict, files: markdown.length,
+    links: { wiki: wikiCount, markdown: markdownCount, resolved: resolvedCount, broken: broken.length, ambiguous: ambiguous.length },
+    broken, ambiguous, orphans, oneWay, oversized, summary: { errors, warnings },
+    status: errors === 0 && !(strict && warnings > 0) ? 'PASS' : 'FAIL',
+  };
+}
+
+export function parseArgs(argv) {
+  const args = { root: '.', maxWords: DEFAULTS.maxWords, strict: false };
+  const need = (i, flag) => { if (i + 1 >= argv.length) throw new Error(`missing value for ${flag}`); return argv[i + 1]; };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--root') args.root = need(i++, a);
+    else if (a === '--max-words') { const n = Number(need(i++, a)); if (!Number.isInteger(n) || n < 1) throw new Error(`invalid --max-words: ${argv[i]}`); args.maxWords = n; }
+    else if (a === '--strict') args.strict = true;
+    else throw new Error(`unknown argument: ${a}`);
+  }
+  return args;
+}
+
+function main(argv) {
+  try {
+    const args = parseArgs(argv);
+    const report = auditLinks(args.root, { maxWords: args.maxWords, strict: args.strict });
+    console.log(JSON.stringify(report, null, 2));
+    return report.status === 'PASS' ? 0 : 1;
+  } catch (error) {
+    console.log(JSON.stringify({ schema: SCHEMA, status: 'ERROR', error: String(error.message || error) }, null, 2));
+    return 2;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2));
