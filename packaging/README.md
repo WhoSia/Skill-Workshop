@@ -1,6 +1,6 @@
 # Experimental candidate bundle
 
-This is a portable evaluation snapshot, not a new Skill-Workshop release and not a replacement for 2.4.4. The current manifest contains 13 standalone candidate instructions, nine deterministic helper modules and 13 regression scripts. It does not silently retire any legacy skill or grant Research OS authority. The historical roster is not a development quota.
+This is a portable evaluation snapshot, not a new Skill-Workshop release and not a replacement for 2.4.4. The current manifest contains 15 standalone candidate instructions, eleven deterministic helper modules and 15 regression scripts. It does not silently retire any legacy skill or grant Research OS authority. The historical roster is not a development quota.
 
 ## Build and verify
 
@@ -20,6 +20,10 @@ Extract into an isolated evaluation directory. The `candidates/<name>/SKILL.md` 
 Pinned source: `d7af3994af08690903c0d7f134b2403004b6bfd4`. All 35 source paths were independently fetched at that revision and compared to the manifest. One historical transcription error in the method-composition test blob ID was found and corrected from the actual fetched blob. All 13 skill headers and literal helper references, and 22 module/test static relative import references, passed the supported inventory checks. Manifest is not a host conformance certificate.
 
 The ten earlier JavaScript tests were rerun against the unchanged source blobs in V8 on the previous snapshot; the three new substitution/reuse tests were rerun on the current pinned revision (509 + 7 + 2,012 checks). These are deterministic engineering checks, not live model outcomes.
+
+### Snapshot update — 2027-01-02
+
+The manifest now pins `244094db9e6c78a0bacd9f43bc1a048bb53d8c86` (41 entries: 15 skills, 11 modules, 15 tests; the 35 earlier blobs are unchanged). The six added entries are the MICRO-COMMIT-AUDIT and LINK-AUDIT instructions with their helper and test modules; their blob IDs were read from Git at the pinned commit, not transcribed. Building from that manifest produced a 44-member ZIP with 15 skills; two builds were byte-identical (158,771 bytes, SHA-256 `0088eb09c59639c686ea73bd86c63b063c9544aff3d084f76b4ef61eebe1bfc9`), `sha256sum -c` passed for every listed member after extraction, and the two bundled new test files passed 19 checks under Node v22.11.0. Synthetic checks only; no host installation or live model run.
 
 ## Native packaging regression and real-source slice
 
