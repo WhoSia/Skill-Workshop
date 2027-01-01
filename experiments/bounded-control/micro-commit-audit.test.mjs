@@ -94,3 +94,69 @@ test('identity must match author and committer', () => {
   r = auditRange(dir, `${base}..HEAD`, { rules: {} });
   assert.equal(r.commits[1].violations.length, 0);
 });
+
+test('AI attribution trailers are flagged', () => {
+  const dir = makeRepo();
+  const base = commit(dir, 'base', { 'a.txt': 'x\n' });
+  commit(dir, 'feat: thing', { 'b.txt': 'y\n' });
+  commit(dir, 'feat: other\n\nCo-Authored-By: Someone <someone@example.invalid>', { 'c.txt': 'z\n' });
+  commit(dir, 'docs: note\nGenerated with Claude Code', { 'd.txt': 'w\n' });
+  const r = auditRange(dir, `${base}..HEAD`, { rules });
+  assert.deepEqual(kinds(r), ['ai-trailer', 'ai-trailer']);
+  assert.equal(r.commits[0].violations.length, 0);
+});
+
+test('secret-shaped tokens and absolute local paths in added lines are leaks, URLs are not', () => {
+  const dir = makeRepo();
+  const base = commit(dir, 'base', { 'a.txt': 'x\n' });
+  const token = 'ghp_' + 'a'.repeat(36);
+  const localPath = ['', 'home', 'alice', '.ssh', 'id_rsa'].join('/');
+  commit(dir, 'leak', { 'config.txt': `token = ${token}\npath = "${localPath}"\nsee https://example.com/home/page and /api/home/status\n` });
+  const r = auditRange(dir, `${base}..HEAD`, { rules });
+  const leaks = r.commits[0].violations.filter(v => v.rule === 'leak');
+  assert.deepEqual(leaks.map(v => v.kind).sort(), ['absolute-path', 'github-token']);
+  assert.equal(leaks[0].file, 'config.txt');
+  assert.ok(leaks.every(v => !v.detail.includes('aaaaaaaaaaaa') && !v.detail.includes('alice')));
+  assert.ok(leaks.some(v => v.detail.includes('[redacted:github-token]')));
+});
+
+test('parseAddedLines ignores headers and accepts content that starts with plus signs', () => {
+  const diff = 'diff --git a/x b/x\n--- a/x\n+++ b/x\n@@ -0,0 +1,2 @@\n+alpha\n+++ b/x\n';
+  assert.deepEqual(parseAddedLines(diff), [{ file: 'x', text: 'alpha' }, { file: 'x', text: '++ b/x' }]);
+});
+
+test('a non-ancestor base and a merge commit both fail the range check', () => {
+  const dir = makeRepo();
+  const base = commit(dir, 'base', { 'a.txt': 'x\n' });
+  const main1 = commit(dir, 'main work', { 'b.txt': 'y\n' });
+  git(dir, ['checkout', '-q', '-b', 'side', base]);
+  commit(dir, 'side work', { 'c.txt': 'z\n' });
+  let r = auditRange(dir, `${main1}..HEAD`, { rules });
+  assert.equal(r.fastForward, false);
+  assert.equal(r.reason, 'base-not-ancestor');
+  assert.equal(r.status, 'FAIL');
+  git(dir, ['checkout', '-q', 'main']);
+  git(dir, ['merge', '-q', '--no-ff', '-m', 'merge side', 'side']);
+  r = auditRange(dir, `${base}..HEAD`, { rules });
+  assert.equal(r.fastForward, false);
+  assert.equal(r.reason, 'merge-commit-in-range');
+  assert.equal(r.merges.length, 1);
+  assert.equal(auditRange(dir, `${base}..${base}`, { rules }).status, 'PASS');
+});
+
+test('CLI prints a JSON receipt with exit 0, 1 or 2', () => {
+  const dir = makeRepo();
+  const base = commit(dir, 'base', { 'a.txt': 'x\n' });
+  commit(dir, 'two files', { 'b.txt': 'y\n', 'c.txt': 'z\n' });
+  const run = (...args) => spawnSync(process.execPath, [MODULE, ...args], { encoding: 'utf8' });
+  const ok = run('--repo', dir, '--range', `${base}..${base}`, '--author', AUTHOR);
+  assert.equal(ok.status, 0);
+  assert.equal(JSON.parse(ok.stdout).status, 'PASS');
+  const fail = run('--repo', dir, '--range', `${base}..HEAD`, '--author', AUTHOR);
+  assert.equal(fail.status, 1);
+  assert.equal(JSON.parse(fail.stdout).commits[0].violations[0].rule, 'max-files');
+  const bad = run('--repo', dir, '--range', 'nope..HEAD');
+  assert.equal(bad.status, 2);
+  assert.equal(JSON.parse(bad.stdout).status, 'ERROR');
+  assert.equal(run('--repo', dir).status, 2);
+});
