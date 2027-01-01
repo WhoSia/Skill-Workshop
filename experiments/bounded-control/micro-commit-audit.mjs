@@ -88,3 +88,57 @@ export function auditCommit(repo, sha, rules = DEFAULT_RULES) {
   };
 }
 
+export function auditRange(repo, range, options = {}) {
+  const rules = { ...DEFAULT_RULES, ...options.rules };
+  if (typeof range !== 'string' || !range.includes('..') || range.includes('...')) throw new Error('range must be BASE..HEAD');
+  const [baseRef, headRef = 'HEAD'] = range.split('..');
+  if (!baseRef) throw new Error('range needs a base revision');
+  const base = git(repo, ['rev-parse', '--verify', `${baseRef}^{commit}`]).trim();
+  const head = git(repo, ['rev-parse', '--verify', `${headRef || 'HEAD'}^{commit}`]).trim();
+  const ancestor = spawnSync('git', ['-C', repo, 'merge-base', '--is-ancestor', base, head]).status === 0;
+  const merges = ancestor ? git(repo, ['rev-list', '--merges', `${base}..${head}`]).trim().split('\n').filter(Boolean) : [];
+  const shas = ancestor && merges.length === 0 ? git(repo, ['rev-list', '--reverse', `${base}..${head}`]).trim().split('\n').filter(Boolean) : [];
+  const fastForward = ancestor && merges.length === 0;
+  const commits = fastForward ? shas.map(sha => auditCommit(repo, sha, rules)) : [];
+  const failed = commits.filter(c => c.violations.length).length;
+  const receipt = {
+    schema: SCHEMA, range, base, head, rules: { ...rules, identity: rules.identity ?? null }, fastForward, merges, commits,
+    summary: { commits: commits.length, passed: commits.length - failed, failed, violations: commits.reduce((s, c) => s + c.violations.length, 0) },
+    status: fastForward && failed === 0 ? 'PASS' : 'FAIL',
+  };
+  if (!ancestor) receipt.reason = 'base-not-ancestor';
+  else if (merges.length) receipt.reason = 'merge-commit-in-range';
+  return receipt;
+}
+
+export function parseArgs(argv) {
+  const args = { repo: '.', range: null, author: null, maxFiles: DEFAULT_RULES.maxFiles, maxAdded: DEFAULT_RULES.maxAdded, maxChanged: DEFAULT_RULES.maxChanged };
+  const need = (i, flag) => { if (i + 1 >= argv.length) throw new Error(`missing value for ${flag}`); return argv[i + 1]; };
+  const num = (v, flag) => { const n = Number(v); if (!Number.isInteger(n) || n < 0) throw new Error(`invalid ${flag}: ${v}`); return n; };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--repo') args.repo = need(i++, a);
+    else if (a === '--range') args.range = need(i++, a);
+    else if (a === '--author') args.author = need(i++, a);
+    else if (a === '--max-files') args.maxFiles = num(need(i++, a), a);
+    else if (a === '--max-added') args.maxAdded = num(need(i++, a), a);
+    else if (a === '--max-changed') args.maxChanged = num(need(i++, a), a);
+    else throw new Error(`unknown argument: ${a}`);
+  }
+  if (!args.range) throw new Error('--range BASE..HEAD is required');
+  return args;
+}
+
+function main(argv) {
+  try {
+    const args = parseArgs(argv);
+    const receipt = auditRange(args.repo, args.range, { rules: { maxFiles: args.maxFiles, maxAdded: args.maxAdded, maxChanged: args.maxChanged, identity: args.author } });
+    console.log(JSON.stringify(receipt, null, 2));
+    return receipt.status === 'PASS' ? 0 : 1;
+  } catch (error) {
+    console.log(JSON.stringify({ schema: SCHEMA, status: 'ERROR', error: String(error.message || error) }, null, 2));
+    return 2;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2));
