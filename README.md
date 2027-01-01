@@ -237,7 +237,7 @@ The goal is a better usable skill product, not an ever-growing orchestration fra
 - [Read-set freshness and composition tests](experiments/bounded-control/README.md#priority-driven-product-loop--evidence-freshness-mosaic-and-court-2026-11-27): structural certificate invalidation, combined regression and scored priorities.
 - [Candidate acceptance protocol](docs/candidate-evaluation.md): matched native/legacy/candidate/adaptive evaluation; model outcomes not yet measured.
 - [CACHE candidate](candidates/cache/SKILL.md): minimum sufficient context and selective read-set freshness revalidation; no authority upgrade from a projection.
-- [Experimental candidate bundle](packaging/README.md): pinned 13-skill candidate inventory, verified native ZIP-builder regression and one-skill AXIOM pilot; complete bundle build and live host acceptance remain open.
+- [Experimental candidate bundle](packaging/README.md): pinned 15-skill candidate inventory, verified native ZIP-builder regression and one-skill AXIOM pilot; complete bundle build and live host acceptance remain open.
 
 - [FORGE candidate](candidates/forge/SKILL.md): verified artifact construction and bounded failure recovery.
 - [TRACE candidate](candidates/trace/SKILL.md): execution provenance, recoverable handoff and delivery verification.
@@ -245,6 +245,8 @@ The goal is a better usable skill product, not an ever-growing orchestration fra
 - [ORBIT candidate](candidates/orbit/SKILL.md): task-local, dependency-sensitive composition and scheduling.
 - [SENTINEL candidate](candidates/sentinel/SKILL.md): action-specific permission and capability admission.
 - [ATLAS candidate](candidates/atlas/SKILL.md): canonical longitudinal research knowledge and selective genealogy recovery.
+- [MICRO-COMMIT-AUDIT candidate](candidates/micro-commit-audit/SKILL.md): read-only Git range audit for micro-commit policy — files per commit, added and changed lines, identity, AI attribution trailers, and leaked secrets or absolute local paths — with an optional [deterministic helper](experiments/bounded-control/micro-commit-audit.mjs).
+- [LINK-AUDIT candidate](candidates/link-audit/SKILL.md): read-only Markdown knowledge-base audit for broken links, ambiguous wiki targets, orphan pages, one-way backlinks and oversized pages, with an optional [deterministic helper](experiments/bounded-control/link-audit.mjs).
 
 ### Compositional invariant — reusable capability blocks
 
