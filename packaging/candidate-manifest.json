@@ -1,7 +1,7 @@
 {
   "format": "skill-workshop-candidate-bundle-v1",
   "status": "EXPERIMENTAL_NOT_RELEASE",
-  "sourceCommit": "d7af3994af08690903c0d7f134b2403004b6bfd4",
+  "sourceCommit": "244094db9e6c78a0bacd9f43bc1a048bb53d8c86",
   "files": [
     {
       "path": "candidates/atlas/SKILL.md",
@@ -31,6 +31,16 @@
     {
       "path": "candidates/lantern/SKILL.md",
       "gitBlob": "16b2d799b14d1323b65d88020cfa9e46063fe3df",
+      "kind": "skill"
+    },
+    {
+      "path": "candidates/link-audit/SKILL.md",
+      "gitBlob": "7862a6f94b3f1547babe90f69f6a7b9ce1ecbce6",
+      "kind": "skill"
+    },
+    {
+      "path": "candidates/micro-commit-audit/SKILL.md",
+      "gitBlob": "e8209ef45fb5a9ed20cf8564a7bc58bcf99e0e0b",
       "kind": "skill"
     },
     {
@@ -134,6 +144,16 @@
       "kind": "test"
     },
     {
+      "path": "experiments/bounded-control/link-audit.mjs",
+      "gitBlob": "ac7aec6f3719fc478ef4cbf1f0fb18e3ebe3328e",
+      "kind": "module"
+    },
+    {
+      "path": "experiments/bounded-control/link-audit.test.mjs",
+      "gitBlob": "c75d70ca189e3147419d6ff966bdc6b6c677534c",
+      "kind": "test"
+    },
+    {
       "path": "experiments/bounded-control/method-composition.mjs",
       "gitBlob": "f8c19e045b3e68c88a6d10a369f25ebc432f296d",
       "kind": "module"
@@ -141,6 +161,16 @@
     {
       "path": "experiments/bounded-control/method-composition.test.mjs",
       "gitBlob": "08a27f512846a5ec8adc766ce008068030b3644a",
+      "kind": "test"
+    },
+    {
+      "path": "experiments/bounded-control/micro-commit-audit.mjs",
+      "gitBlob": "b26e7dea8441c37eccc060830a265340fd27d220",
+      "kind": "module"
+    },
+    {
+      "path": "experiments/bounded-control/micro-commit-audit.test.mjs",
+      "gitBlob": "5f48506417fb82c2ed13ac15d9387a3bf3969415",
       "kind": "test"
     },
     {
