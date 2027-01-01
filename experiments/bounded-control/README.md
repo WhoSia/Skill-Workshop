@@ -253,3 +253,12 @@ The initial reassessment's CACHE score (.938) exceeds the portable-package score
 Reassessment: CACHE instruction prototype completed; further CACHE optimization requires observed use. Portable candidate package (.899) is now the highest feasible remaining item in this ledger. Live matched-model evaluation retains maximal expected benefit (V=1.00) but remains execution-blocked; do not confuse ordering score with product value. No mandatory new helper, no production release.
 
 Engineering method assessment: native connector discovery and verified readback used (MCP-Hub-style leverage); independent MCP-Hub skill execution not established in this round. Minimal changes to existing index and tests rather than a new certificate service (Ponytail-style design); no claim of invoking the independent plugin. Compared actual operation counts before/after (fast-anything-style measurement); no measured timing bottleneck or justification for native port. These describe applied principles, not plugin invocation receipts.
+
+## Compliance audit helpers — MICRO-COMMIT-AUDIT and LINK-AUDIT (2027-01-02)
+
+Two candidate skills add deterministic, read-only helpers beside the research-control experiments. They report file and policy facts; neither holds claim authority.
+
+- `micro-commit-audit.mjs`: audits a linear Git range (`BASE..HEAD`) for files per commit, added and changed lines, author/committer identity, AI attribution trailers, leaked token-shaped strings or absolute local paths (redacted in the receipt), and a fast-forward range check. CLI exit codes 0/1/2. Test: `micro-commit-audit.test.mjs` (9 checks).
+- `link-audit.mjs`: audits a Markdown root for broken wiki/Markdown links, ambiguous wiki names, orphan pages, one-way backlinks and pages over a word limit, ignoring fenced and inline code. CLI exit codes 0/1/2. Test: `link-audit.test.mjs` (10 checks).
+
+Run `node experiments/bounded-control/<name>.test.mjs`. Limits: pattern matching is heuristic and case-sensitive; neither helper installs, edits or pushes anything.
