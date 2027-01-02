@@ -4,7 +4,7 @@ Status: deterministic prototype runtime (`sw-core` 0.1.0 + `composition-runtime-
 
 ## Inputs
 
-- `capability_registry.json`: 12 capability contracts mapped from the 21 legacy skills, authority ranks, side-effect order, defaults, optional harness adapters.
+- `capability_registry.json`: 16 capability contracts mapped from the 21 legacy skills and 4 candidate skills, authority ranks, side-effect order, defaults, optional harness adapters.
 - Request: `request_id`, `goal`, `bottleneck {id, title, tags}` (tags are the required coverage slots), `open_loops[]`, `capability_judgments{}` (overrides), `available_tools[]`, `permissions {allowed_side_effects[], allowed_authority}`, `budget {tokens, minutes}`, `roles {designer, skeptical, auditor}`, `feedback_state`, `feedback_deltas[]`.
 
 Every judgment axis (`S`, `U`, `F`, `I`) is a 0–1 ordinal judgment, never a probability. Missing or unmeasured values stay `null`; they are never replaced with 0 and never summed into a composite score.
@@ -71,7 +71,7 @@ Every judgment axis (`S`, `U`, `F`, `I`) is a 0–1 ordinal judgment, never a pr
 - All numeric outputs are rounded to 4 decimals; JSON object field order is fixed; identical input yields identical bytes.
 - The plan records engine version, registry id, round, weights used, thresholds, the full loop triage, per-tag candidate evaluations (verdicts, regrets, dominance, questions), rejected reasons, pruned capabilities, effective budget, M37 state and recommended hooks.
 - Input errors return `{"ok":false,"error":{"code","message"}}` and exit code 2 (`invalid_request`, `invalid_registry`, `registry_cycle`, `invalid_json`).
-- Complexity is bounded by the registry, not by unbounded input: pools hold at most n capabilities (n = 12 here), so pairwise dominance is O(n²) per tag pool, selection is O(n·tags·n) and duplicate checking is quadratic only inside one duplicate group; selected sets never exceed 3.
+- Complexity is bounded by the registry, not by unbounded input: pools hold at most n capabilities (n = 16 here), so pairwise dominance is O(n²) per tag pool, selection is O(n·tags·n) and duplicate checking is quadratic only inside one duplicate group; selected sets never exceed 3.
 
 ## Boundaries
 
