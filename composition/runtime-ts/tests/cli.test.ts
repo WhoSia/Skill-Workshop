@@ -93,8 +93,8 @@ test("cli: validate-registry reports the canonical registry and the cyclic fixtu
   assert.equal(ok.exitCode, 0);
   const okBody = JSON.parse(ok.stdout) as { ok: boolean; capability_count: number; legacy_skill_count: number };
   assert.equal(okBody.ok, true);
-  assert.equal(okBody.capability_count, 12);
-  assert.equal(okBody.legacy_skill_count, 21);
+  assert.equal(okBody.capability_count, 16);
+  assert.equal(okBody.legacy_skill_count, 25);
 
   const bad = runCli(["validate-registry", "--registry", fixturePath("registry_cycle")]);
   assert.equal(bad.exitCode, 2);
