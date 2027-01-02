@@ -271,3 +271,25 @@ fn evaluate_entry_returns_dominated_drop_without_regret() {
     assert_eq!(ev.dominated_by.as_deref(), Some("a"));
     assert!(ev.regret.is_none());
 }
+
+#[test]
+fn candidate_capabilities_register_contracts_lineage_and_dependencies() {
+    let reg = parse(REGISTRY).unwrap();
+    let registry = parse_registry(&reg).unwrap();
+    assert_eq!(registry.capabilities.len(), 16);
+    assert_eq!(registry.legacy.len(), 25);
+    for id in ["diagram_first", "one_shot_spec", "virtual_brain", "closed_loop_calibration"] {
+        assert!(registry.cap(id).is_some(), "missing capability {id}");
+    }
+    for name in ["DIAGRAM-FIRST", "ONE-SHOT-SPEC", "VIRTUAL-BRAIN", "CLOSED-LOOP-CALIBRATION"] {
+        assert!(registry.legacy.iter().any(|l| l.legacy == name), "missing lineage {name}");
+    }
+    assert_eq!(
+        closure(&registry, "virtual_brain").unwrap(),
+        vec!["context_custody".to_string(), "virtual_brain".to_string()]
+    );
+    assert_eq!(
+        closure(&registry, "closed_loop_calibration").unwrap(),
+        vec!["formal_analysis".to_string(), "closed_loop_calibration".to_string()]
+    );
+}
