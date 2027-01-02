@@ -1,6 +1,6 @@
 # Adaptive Research Composition — runtime prototype
 
-Pruning-first composer for Skill-Workshop: 21 historical skills are mapped to 12 capability contracts; a request (bottleneck, open loops, tools, permissions, budget) is reduced by LIRA/JEV + M8 rules to a minimal 1–3 capability composition with an M37 three-role check, a Loop Feedback state transition and optional external harness hooks.
+Pruning-first composer for Skill-Workshop: 21 historical skills and 4 candidate skills are mapped to 16 capability contracts; a request (bottleneck, open loops, tools, permissions, budget) is reduced by LIRA/JEV + M8 rules to a minimal 1–3 capability composition with an M37 three-role check, a Loop Feedback state transition and optional external harness hooks.
 
 Status: prototype (2026-12-26). Not a release, not a Research OS migration, no live model evaluation. The 2026-11-27 design proposal remains the architecture note; this directory is the first executable implementation of it.
 
@@ -8,7 +8,7 @@ Status: prototype (2026-12-26). Not a release, not a Research OS migration, no l
 
 | Path | Role |
 | --- | --- |
-| `capability_registry.json` | 21 legacy skills → 12 capability contracts, authority ceilings, costs, tools, dependency DAG, LIRA/JEV priors, optional adapters |
+| `capability_registry.json` | 21 legacy skills and 4 candidate skills → 16 capability contracts, authority ceilings, costs, tools, dependency DAG, LIRA/JEV priors, optional adapters |
 | `docs/LINEAGE.md` | Drive read-only lineage record and evidence limits |
 | `SPEC.md` | Deterministic rules: triage, gates, Pareto, minimax regret, VOI, pruning, feedback transition |
 | `schema/` | JSON Schemas for registry, request, plan, feedback state |
