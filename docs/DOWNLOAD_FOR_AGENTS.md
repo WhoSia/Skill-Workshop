@@ -34,9 +34,9 @@ Everything extracts under `skill-workshop/`:
 | Path | Use |
 | --- | --- |
 | `skill-workshop/prototypes/portable/workshop/SKILL.md` | Compact portable skill instruction (no runtime, service or helper required) with `references/` read selectively and optional `scripts/` (Node >= 22.6). |
-| `skill-workshop/candidates/<name>/SKILL.md` | 15 standalone candidate instructions. |
+| `skill-workshop/candidates/<name>/SKILL.md` | 19 standalone candidate instructions. |
 | `skill-workshop/experiments/bounded-control/*.mjs` | Deterministic helper modules and regression scripts (`node experiments/bounded-control/<name>.test.mjs` from the bundle root). |
-| `skill-workshop/composition/` | Adaptive Research Composition prototype: 21 legacy skills mapped to 12 capability contracts, Rust `sw-core`, strict TypeScript runtime and CLI, schemas, fixtures and `SPEC.md`. |
+| `skill-workshop/composition/` | Adaptive Research Composition prototype: 21 legacy skills and 4 candidate skills mapped to 16 capability contracts, Rust `sw-core`, strict TypeScript runtime and CLI, schemas, fixtures and `SPEC.md`. |
 
 ## Per-host quick notes
 
