@@ -63,7 +63,7 @@ Previous releases are retained as historical reference artifacts. The next imple
 
 **Status: design proposal (2026-11-27), not an implemented release.** The former 21-skill topology is historical, not a requirement for the next generation. Preserve useful behavior and consumer contracts rather than the number, names, or internal boundaries of modules. Existing experiment planners under `experiments/` remain isolated prototypes, not the core runtime.
 
-Prototype runtime (2026-12-26): [`composition/`](composition/README.md) implements a bounded, deterministic prototype of this composer — a capability registry mapping the 21 legacy skills to 12 contracts, a std-only Rust core (`sw-core`), a strict TypeScript runtime and CLI, optional external harness hooks, and synthetic scenario and adversarial fixtures. It is a prototype, not a release or a Research OS migration, and no model-level evaluation is claimed.
+Prototype runtime (2026-12-26): [`composition/`](composition/README.md) implements a bounded, deterministic prototype of this composer — a capability registry mapping the 21 legacy skills and 4 candidate skills to 16 contracts, a std-only Rust core (`sw-core`), a strict TypeScript runtime and CLI, optional external harness hooks, and synthetic scenario and adversarial fixtures. It is a prototype, not a release or a Research OS migration, and no model-level evaluation is claimed.
 
 ### The problem
 
@@ -213,7 +213,7 @@ Prefer native reasoning or a compact fixed template when it is sufficient; local
 
 ## Executable research experiments
 
-- [Adaptive Research Composition runtime](composition/README.md): capability registry (21 legacy skills → 12 contracts), pruning-first composer core in Rust (`sw-core`), TypeScript runtime and CLI, synthetic scenario and adversarial fixtures. Prototype; no release or Research OS migration. Run `cargo test` in `composition/engine-rs` and `npm test` in `composition/runtime-ts`.
+- [Adaptive Research Composition runtime](composition/README.md): capability registry (21 legacy skills and 4 candidate skills → 16 contracts), pruning-first composer core in Rust (`sw-core`), TypeScript runtime and CLI, synthetic scenario and adversarial fixtures. Prototype; no release or Research OS migration. Run `cargo test` in `composition/engine-rs` and `npm test` in `composition/runtime-ts`.
 
 - [Bounded control experiment](experiments/bounded-control/README.md): minimal synchronous research control loop, scored candidate selection, independent admission gates and mandatory-obligation tracking. Run `node experiments/bounded-control/controller.test.mjs`. Synthetic functional checks only; no production runtime or Research OS migration.
 
@@ -247,6 +247,10 @@ The goal is a better usable skill product, not an ever-growing orchestration fra
 - [ATLAS candidate](candidates/atlas/SKILL.md): canonical longitudinal research knowledge and selective genealogy recovery.
 - [MICRO-COMMIT-AUDIT candidate](candidates/micro-commit-audit/SKILL.md): read-only Git range audit for micro-commit policy — files per commit, added and changed lines, identity, AI attribution trailers, and leaked secrets or absolute local paths — with an optional [deterministic helper](experiments/bounded-control/micro-commit-audit.mjs).
 - [LINK-AUDIT candidate](candidates/link-audit/SKILL.md): read-only Markdown knowledge-base audit for broken links, ambiguous wiki targets, orphan pages, one-way backlinks and oversized pages, with an optional [deterministic helper](experiments/bounded-control/link-audit.mjs).
+- [DIAGRAM-FIRST candidate](candidates/diagram-first/SKILL.md): draw the architecture before changing it — a zero-cost deterministic AST/import skeleton, then a semantic Mermaid pass for structure, broken loops and oversized hubs, with `docs/ARCHITECTURE.md` as the canonical map.
+- [ONE-SHOT-SPEC candidate](candidates/one-shot-spec/SKILL.md): a four-box one-shot task brief — goal, pass line with counterexamples, environment and prohibitions, deliverable — with method and search left free inside the boundaries (Explore-First, Verify-Once).
+- [VIRTUAL-BRAIN candidate](candidates/virtual-brain/SKILL.md): one connected knowledge memory across domains — SOLID buckets, bidirectional backlinks, a zero orphan/broken-link gate, and recorded cross-domain transfers.
+- [CLOSED-LOOP-CALIBRATION candidate](candidates/closed-loop-calibration/SKILL.md): derive a parameter before tuning, keep a cumulative review ledger, feed review back into the router or consensus, and gate each round on counterexamples.
 
 ### Compositional invariant — reusable capability blocks
 
