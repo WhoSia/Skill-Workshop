@@ -4,7 +4,7 @@
   "date": "2026-12-26",
   "basis": "Skill-Workshop 2.4.4 (21 legacy skills, manifest skill_count=21) + Adaptive Research Composition design proposal (2026-11-27)",
   "legacy_skill_count": 21,
-  "capability_count": 14,
+  "capability_count": 15,
   "authority_rank": {
     "NONE": 0,
     "INHERIT_ONLY": 1,
@@ -831,6 +831,63 @@
         ],
         "verification_gate": "claim_wise_ceiling_and_conflict_preservation_check",
         "falsifier": "authority_union_by_merge_or_hold_erasure"
+      }
+    },
+    {
+      "id": "virtual_brain",
+      "title": "Connected multi-domain knowledge memory: SOLID buckets, bidirectional links and cross-domain transfer",
+      "legacy": [
+        "VIRTUAL-BRAIN"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "Candidate skill added 2027-01-02. One connected memory across domains: a single root entry, SOLID buckets, bidirectional backlinks, a zero orphan/broken-link gate, and recorded cross-domain transfers that suggest methods without merging authority. Inherits context custody.",
+      "tags": [
+        "vault",
+        "backlink",
+        "orphan_gate",
+        "link_integrity",
+        "cross_transfer"
+      ],
+      "authority_ceiling": "INHERIT_ONLY",
+      "side_effects": [
+        "local_write"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 900,
+        "minutes": 4
+      },
+      "requires_tools": [],
+      "requires_capabilities": [
+        "context_custody"
+      ],
+      "redundancy_key": "knowledge_graph",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.75,
+        "U": 0.75,
+        "F": 0.85,
+        "I": 0.7
+      },
+      "contract": {
+        "inputs": [
+          "domain_roots",
+          "canonical_page_owners",
+          "declared_link_rules",
+          "candidate_cross_domain_transfers"
+        ],
+        "outputs": [
+          "domain_and_bucket_map",
+          "bidirectional_links",
+          "link_audit_counts",
+          "transfer_register"
+        ],
+        "preconditions": [
+          "canonical_owner_per_fact_declared",
+          "link_rules_declared"
+        ],
+        "verification_gate": "zero_broken_orphan_and_one_way_link_audit",
+        "falsifier": "link_added_only_to_pass_the_gate_or_transfer_promoted_to_evidence"
       }
     }
   ],
