@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "registry_id": "skill-workshop-capability-registry",
   "date": "2026-12-26",
-  "basis": "Skill-Workshop 2.4.4 (21 legacy skills, manifest skill_count=21) + Adaptive Research Composition design proposal (2026-11-27)",
-  "legacy_skill_count": 21,
+  "basis": "Skill-Workshop 2.4.4 (21 legacy skills, manifest skill_count=21) + 4 candidate skills registered 2027-01-02 (DIAGRAM-FIRST, ONE-SHOT-SPEC, VIRTUAL-BRAIN, CLOSED-LOOP-CALIBRATION) + Adaptive Research Composition design proposal (2026-11-27)",
+  "legacy_skill_count": 25,
   "capability_count": 16,
   "authority_rank": {
     "NONE": 0,
@@ -976,10 +976,22 @@
       "consumer_obligation": "minimum sufficient fresh context; may inherit but never create authority"
     },
     {
+      "legacy": "CLOSED-LOOP-CALIBRATION",
+      "capability": "closed_loop_calibration",
+      "disposition": "preserved",
+      "consumer_obligation": "derive a parameter from theory or measured data, keep the cumulative review ledger append-only and gate each round on counterexamples"
+    },
+    {
       "legacy": "COURT",
       "capability": "admission_adjudication",
       "disposition": "merged",
       "consumer_obligation": "claim-scoped adjudication against a predeclared charter and evidence roots"
+    },
+    {
+      "legacy": "DIAGRAM-FIRST",
+      "capability": "diagram_first",
+      "disposition": "preserved",
+      "consumer_obligation": "measured import edges first, inferred semantic edges marked, one canonical architecture document"
     },
     {
       "legacy": "FORGE",
@@ -1022,6 +1034,12 @@
       "capability": "context_custody",
       "disposition": "absorbed",
       "consumer_obligation": "raw motivating seed preserved before formalization (absorbed as source-bound seed field in context_custody)"
+    },
+    {
+      "legacy": "ONE-SHOT-SPEC",
+      "capability": "one_shot_spec",
+      "disposition": "preserved",
+      "consumer_obligation": "fix the four boxes only; method, search and tool choice stay with the executor and the pass line is checked against real output"
     },
     {
       "legacy": "ORBIT",
@@ -1076,6 +1094,12 @@
       "capability": "continuation_ledger",
       "disposition": "merged",
       "consumer_obligation": "execution provenance, recoverable handoff and delivery receipt"
+    },
+    {
+      "legacy": "VIRTUAL-BRAIN",
+      "capability": "virtual_brain",
+      "disposition": "preserved",
+      "consumer_obligation": "bidirectional links with a zero orphan/broken-link gate; cross-domain transfers suggest methods and confer no authority"
     }
   ],
   "adapters": [
