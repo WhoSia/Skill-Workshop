@@ -4,7 +4,7 @@
   "date": "2026-12-26",
   "basis": "Skill-Workshop 2.4.4 (21 legacy skills, manifest skill_count=21) + Adaptive Research Composition design proposal (2026-11-27)",
   "legacy_skill_count": 21,
-  "capability_count": 13,
+  "capability_count": 14,
   "authority_rank": {
     "NONE": 0,
     "INHERIT_ONLY": 1,
@@ -492,6 +492,59 @@
         ],
         "verification_gate": "registered_equivalence_test_root",
         "falsifier": "equivalence_claimed_on_the_wrong_interface_or_without_test_root"
+      }
+    },
+    {
+      "id": "one_shot_spec",
+      "title": "Four-box one-shot task brief with autonomy inside the boundaries",
+      "legacy": [
+        "ONE-SHOT-SPEC"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "Candidate skill added 2027-01-02. Four fixed boxes (goal; pass line and counterexamples; environment and prohibitions; deliverable) with Explore-First, Verify-Once inside them: method, search and tool choice stay with the executor.",
+      "tags": [
+        "spec",
+        "brief",
+        "instruction",
+        "acceptance",
+        "delegation"
+      ],
+      "authority_ceiling": "NONE",
+      "side_effects": [
+        "none"
+      ],
+      "cost": {
+        "cls": "low",
+        "tokens": 300,
+        "minutes": 2
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "task_specification",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.85,
+        "U": 0.8,
+        "F": 0.95,
+        "I": 0.7
+      },
+      "contract": {
+        "inputs": [
+          "requested_outcome",
+          "known_failure_modes",
+          "environment_and_prohibitions",
+          "required_deliverable"
+        ],
+        "outputs": [
+          "four_box_brief",
+          "pass_line_with_counterexamples",
+          "unverified_or_open_items"
+        ],
+        "preconditions": [
+          "outcome_named_before_method"
+        ],
+        "verification_gate": "pass_line_checked_against_real_output_once",
+        "falsifier": "step_by_step_script_substituted_for_boundaries_or_status_flag_accepted_as_pass"
       }
     },
     {
