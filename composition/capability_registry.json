@@ -4,7 +4,7 @@
   "date": "2026-12-26",
   "basis": "Skill-Workshop 2.4.4 (21 legacy skills, manifest skill_count=21) + Adaptive Research Composition design proposal (2026-11-27)",
   "legacy_skill_count": 21,
-  "capability_count": 12,
+  "capability_count": 13,
   "authority_rank": {
     "NONE": 0,
     "INHERIT_ONLY": 1,
@@ -323,6 +323,61 @@
         ],
         "verification_gate": "receipt_replay_and_state_readback",
         "falsifier": "continuity_before_equivalence_or_silenced_failure"
+      }
+    },
+    {
+      "id": "diagram_first",
+      "title": "Diagram-first architecture view: deterministic import skeleton plus semantic Mermaid pass",
+      "legacy": [
+        "DIAGRAM-FIRST"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "Candidate skill added 2027-01-02. Two-layer code diagram: a zero-cost deterministic AST/import skeleton, then a semantic Mermaid pass by the orchestrator; exposes cycles, orphans and oversized hubs and keeps docs/ARCHITECTURE.md canonical. A representation, not evidence.",
+      "tags": [
+        "diagram",
+        "architecture",
+        "visualization",
+        "import_graph",
+        "hub_detection"
+      ],
+      "authority_ceiling": "NONE",
+      "side_effects": [
+        "local_write"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 1200,
+        "minutes": 5
+      },
+      "requires_tools": [],
+      "requires_capabilities": [],
+      "redundancy_key": "architecture_view",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.85,
+        "U": 0.8,
+        "F": 0.9,
+        "I": 0.7
+      },
+      "contract": {
+        "inputs": [
+          "repository_root_or_module_scope",
+          "revision",
+          "existing_architecture_document",
+          "measured_import_graph"
+        ],
+        "outputs": [
+          "mermaid_diagram",
+          "measured_versus_inferred_edges",
+          "defect_findings",
+          "updated_architecture_document"
+        ],
+        "preconditions": [
+          "scope_and_revision_fixed",
+          "parser_available_for_the_source_language"
+        ],
+        "verification_gate": "edge_provenance_check_and_document_readback",
+        "falsifier": "inferred_edge_reported_as_measured_or_guessed_graph_without_a_parse"
       }
     },
     {
