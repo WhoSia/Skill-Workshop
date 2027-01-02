@@ -4,7 +4,7 @@
   "date": "2026-12-26",
   "basis": "Skill-Workshop 2.4.4 (21 legacy skills, manifest skill_count=21) + Adaptive Research Composition design proposal (2026-11-27)",
   "legacy_skill_count": 21,
-  "capability_count": 15,
+  "capability_count": 16,
   "authority_rank": {
     "NONE": 0,
     "INHERIT_ONLY": 1,
@@ -205,6 +205,65 @@
         ],
         "verification_gate": "artifact_tests_and_integrity_manifest",
         "falsifier": "build_pass_reported_as_science_or_hash_mismatch_unreported"
+      }
+    },
+    {
+      "id": "closed_loop_calibration",
+      "title": "Derived calibration with a cumulative review ledger, decision feedback and a counterexample gate",
+      "legacy": [
+        "CLOSED-LOOP-CALIBRATION"
+      ],
+      "disposition": "preserved",
+      "lineage_note": "Candidate skill added 2027-01-02. Parameters are derived from theory or measured data, never picked; every review is appended to a cumulative ledger keyed by model unit and fed back into the router or consensus, and each round must pass a counterexample gate. Requires formal analysis for the derivation.",
+      "tags": [
+        "calibration",
+        "feedback_loop",
+        "longitudinal_ledger",
+        "backtest",
+        "drift_check"
+      ],
+      "authority_ceiling": "CLAIM_SCOPED",
+      "side_effects": [
+        "local_write"
+      ],
+      "cost": {
+        "cls": "medium",
+        "tokens": 1500,
+        "minutes": 6
+      },
+      "requires_tools": [],
+      "requires_capabilities": [
+        "formal_analysis"
+      ],
+      "redundancy_key": "parameter_calibration",
+      "prior": {
+        "p0": "PASS",
+        "S": 0.85,
+        "U": 0.85,
+        "F": 0.85,
+        "I": 0.8
+      },
+      "contract": {
+        "inputs": [
+          "parameter_or_threshold",
+          "derivation_or_measurement_source",
+          "cumulative_review_ledger",
+          "registered_counterexamples"
+        ],
+        "outputs": [
+          "derived_value_with_units",
+          "sensitivity",
+          "ledger_entries_used",
+          "round_state_change",
+          "counterexample_results",
+          "rollback_state"
+        ],
+        "preconditions": [
+          "derivation_or_measured_basis_present",
+          "ledger_append_only"
+        ],
+        "verification_gate": "replayable_round_state_and_counterexample_check",
+        "falsifier": "value_chosen_by_feel_or_counterexample_ignored_or_ledger_entry_rewritten"
       }
     },
     {
